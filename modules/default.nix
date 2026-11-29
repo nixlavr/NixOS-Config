@@ -15,6 +15,6 @@
     ../modules/shell.nix
     ../modules/env.nix
     ../modules/fonts.nix
-    ../modules/virtal.nix
+#    ../modules/virtal.nix
   ];
 }

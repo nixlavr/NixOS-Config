@@ -1,0 +1,30 @@
+window-rule {
+    background-effect {
+        blur false
+    }
+    popups {
+        background-effect {
+            blur false
+        }
+    }
+}
+
+window-rule {
+    match app-id="^(kitty|drift-screensaver)$"
+    opacity 0.8
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    background-effect {
+        blur false
+    }
+    popups {
+        background-effect {
+            blur false
+        }
+    }
+}

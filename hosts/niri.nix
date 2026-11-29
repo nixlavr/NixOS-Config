@@ -1,7 +1,5 @@
 {
-  pkgs,
-  config,
-  inputs,
+  lib,
   ...
 }: {
   imports = [
@@ -9,9 +7,11 @@
     ../modules/syspkgs/default.nix
     ../modules/syspkgs/niri.nix
     ../modules/niri.nix
-    ../modules/onec.nix
+#    ../modules/onec.nix
   ];
-  programs.zsh.shellAliases = {
-    nw = "nh os switch $FLAKE -H Plasma";
+  programs.zsh = {
+    autosuggestions.enable = lib.mkForce false;
+    ohMyZsh.enable = lib.mkForce false;
+    shellAliases.nw = "nh os switch $FLAKE -H Niri";
   };
 }

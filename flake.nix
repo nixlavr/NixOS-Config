@@ -10,9 +10,29 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    noctalia-official-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dms = {
+      url = "github:AvengeMedia/DankMaterialShell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dms-plugins = {
+      url = "github:AvengeMedia/dms-plugins";
+      flake = false;
     };
   };
 
@@ -27,8 +47,13 @@
     pkgs = import nixpkgs {
       inherit system;
       config = {
-        allowUnFree = true;
+        allowUnfree = true;
       };
+    };
+    mkHome = desktopShell: home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+      extraSpecialArgs = {inherit inputs desktopShell;};
+      modules = [./home/default.nix];
     };
   in {
     nixpkgs.config.allowUnfree = true;
@@ -50,12 +75,9 @@
         ];
       };
     };
-    homeConfigurations.lavr = home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages.${system};
-      extraSpecialArgs = {inherit inputs;};
-      modules = [
-        ./home/default.nix
-      ];
+    homeConfigurations = {
+      lavr = mkHome "noctalia";
+      lavr-dms = mkHome "dms";
     };
   };
 }

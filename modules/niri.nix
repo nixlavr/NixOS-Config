@@ -9,13 +9,9 @@
     kdePackages.qtmultimedia
   ];
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = false;
-  };
-  services.blueman.enable = true;
   services = {
     gvfs.enable = true;
+    printing.enable = true;
     udisks2.enable = true;
     upower.enable = true;
 
@@ -35,4 +31,5 @@
   };
 
   programs.niri.enable = true;
+  security.pam.services.swaylock = {};
 }

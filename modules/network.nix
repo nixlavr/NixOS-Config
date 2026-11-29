@@ -12,5 +12,4 @@
     networkmanager.enable = true;
     hostName = "NixOS";
     };
-  };
 }

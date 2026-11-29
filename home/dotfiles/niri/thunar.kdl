@@ -1,0 +1,5 @@
+window-rule {
+    match app-id=r#"(?i)^(org\.xfce\.)?thunar$"# title="^(File Operation Progress|Действия над файлами|Thunar Preferences|Настройки Thunar|Bulk Rename( - Rename Multiple Files)?|Массовое переименование|About Thunar|О программе Thunar|Create (Folder|directory)|Создать папку|Open With|Открыть с помощью|Empty Trash|Очистить корзину|Attention|Внимание|Select by Pattern|Выбрать по шаблону)$"
+    match app-id=r#"(?i)^(org\.xfce\.)?thunar$"# title="(^| [-—] )(Properties|Свойства)$"
+    open-floating true
+}

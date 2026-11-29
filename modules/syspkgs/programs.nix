@@ -16,8 +16,9 @@
     kitty
     thunderbird
     mpv
+    chatgpt
     firefox
-    inputs.onec-devkit.packages.${system}.onec-connect
+#    inputs.onec-devkit.packages.${system}.onec-connect
     anydesk
   ];
 }

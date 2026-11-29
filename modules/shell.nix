@@ -1,9 +1,9 @@
 { pkgs, config, ... }:
 {
   programs.zsh.enable = true;
-  programs.zsh.enableAutosuggestions = true;
+  programs.zsh.autosuggestions.enable = true;
   programs.zsh = {
-    oh-my-zsh = {
+    ohMyZsh = {
       enable = true;
       plugins = [ "git" ];
       theme = "awesomepanda";

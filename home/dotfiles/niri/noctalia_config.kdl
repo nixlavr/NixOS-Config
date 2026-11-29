@@ -1,0 +1,216 @@
+// ==================================================
+// General
+// ==================================================
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+// ==================================================
+// Input
+// ==================================================
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+        }
+        numlock
+    }
+
+    touchpad {
+//         off
+        tap
+        natural-scroll
+        scroll-factor 0.5
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+
+// ==================================================
+// Outputs (Monitors)
+// ==================================================
+
+output "eDP-1" {
+    scale 1.25
+    position x=0 y=0
+    focus-at-startup
+}
+
+output "DP-1" {
+    mode "1920x1080@120.000"
+    scale 1
+    position x=1536 y=0
+}
+
+
+// ==================================================
+// Window Rules
+// ==================================================
+
+window-rule {
+    match app-id="^at.yrlf.wl_mirror$"
+    open-on-output "DP-1"
+    open-fullscreen true
+}
+
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
+    draw-border-with-background false
+
+    background-effect {
+        xray false
+    }
+}
+
+// Maximized apps
+window-rule {
+    match app-id="^brave-origin$"
+    match app-id="^code$"
+    match app-id="^ai.storyteller.filmcraft$"
+    match app-id="^ai.storyteller.pdfcraft$"
+    match app-id="^ai.storyteller.photocraft$"
+    match app-id="^ai.storyteller.artcraft-launcher$"
+    match app-id="^ONLYOFFICE$"
+    match app-id="^Flowblade$"
+    match app-id="^antigravity-ide$"
+    match app-id="^be.alexandervanhee.gradia$"
+
+    open-maximized true
+}
+
+// Floating apps
+window-rule {
+    match app-id="^lxqt-policykit-agent$"
+    match app-id="^localsend$"
+    match app-id="^dev.noctalia.Noctalia$"
+    match app-id="^com.dec05eba.gpu_screen_recorder$"
+    match app-id="^org.gnome.Nautilus$"
+    match app-id="^org.gnome.Loupe$"
+    match app-id="^org.gnome.Showtime$"
+
+    open-floating true
+}
+
+// ==================================================
+// Layer Rules (Noctalia panels, excluding bar)
+// ==================================================
+
+layer-rule {
+    match namespace="^noctalia-(panel|attached-panel|dock|notification|osd|overview-launcher|window-switcher|desktop-widget-)"
+
+    background-effect {
+        xray false
+    }
+}
+
+// ==================================================
+// Layout & Visuals
+// ==================================================
+
+blur {
+    passes 3
+    offset 4
+    noise 0.02
+    saturation 1.2
+}
+
+overview {
+    backdrop-color "@unfocused@"
+}
+
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+
+layout {
+    gaps 12
+    center-focused-column "never"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        width 3
+        active-color "@subtle@"
+        inactive-color "@unfocused@"
+    }
+
+    shadow {
+        on
+        draw-behind-window false
+        softness 30
+        spread 0
+        offset x=0 y=8
+        color "@backdrop@"
+    }
+}
+
+recent-windows {
+    debounce-ms 500
+    open-delay-ms 100
+
+    highlight {
+        active-color "@backdrop@"
+        urgent-color "@urgent@ff"
+        padding 8
+        corner-radius 4
+    }
+
+    previews {
+        max-height 200
+    }
+}
+
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=2250 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 107
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 80
+        curve "ease-out-quad"
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1800 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=2025 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=1.0 stiffness=2025 epsilon=0.0001
+    }
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=2250 epsilon=0.001
+    }
+    exit-confirmation-open-close {
+        spring damping-ratio=1.0 stiffness=1125 epsilon=0.01
+    }
+    screenshot-ui-open {
+        duration-ms 133
+        curve "ease-out-quad"
+    }
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=1800 epsilon=0.0001
+    }
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=2025 epsilon=0.001
+    }
+}
