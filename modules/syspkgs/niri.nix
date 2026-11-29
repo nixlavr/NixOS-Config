@@ -8,6 +8,7 @@
     wayland
     pavucontrol
     kdePackages.gwenview
+    ristretto
     xfce.mousepad
     lutgen
     sddm-astronaut
