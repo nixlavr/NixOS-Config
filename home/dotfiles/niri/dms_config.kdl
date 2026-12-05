@@ -73,6 +73,7 @@ window-rule {
     match app-id="^Flowblade$"
     match app-id="^Helixnotes$"
     match app-id="^Arduino IDE$"
+    match app-id=r#"(?i).*anydesk.*"#
     open-maximized true
 }
 
@@ -88,6 +89,12 @@ window-rule {
 
     default-column-width { fixed 942; }
     default-window-height { fixed 602; }
+}
+
+// 1C windows
+window-rule {
+    match app-id=r#"^1cv8.*$"#
+    open-floating true
 }
 
 // ==================================================

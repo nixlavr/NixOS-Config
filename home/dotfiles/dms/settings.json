@@ -30,7 +30,7 @@
   "mangoLayoutGapsOverride": -1,
   "mangoLayoutRadiusOverride": -1,
   "mangoLayoutBorderSize": -1,
-  "use24HourClock": false,
+  "use24HourClock": true,
   "showSeconds": false,
   "padHours12Hour": false,
   "useFahrenheit": false,

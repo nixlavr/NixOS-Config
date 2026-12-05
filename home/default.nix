@@ -10,6 +10,7 @@ let
   useNoctalia = desktopShell == "noctalia";
   fonts = config.stylix.fonts;
   cursor = config.home.pointerCursor;
+  stylixColors = config.lib.stylix.colors.withHashtag;
   # The shells scale text from a 14 px baseline. A point is 4/3 CSS pixels.
   shellFontScale = fonts.sizes.desktop * 4.0 / (3 * 14);
   niriConfig =
@@ -26,6 +27,147 @@ let
     subtle = base02;
     urgent = base08;
   };
+  lucioleColors = with config.lib.stylix.colors.withHashtag; {
+    primary = base0D;
+    on_primary = base00;
+    primary_container = base02;
+    on_primary_container = base0D;
+    secondary = base0E;
+    on_secondary = base00;
+    secondary_container = base02;
+    on_secondary_container = base0E;
+    tertiary = base0C;
+    on_tertiary = base00;
+    tertiary_container = base02;
+    on_tertiary_container = base0C;
+    error = base08;
+    on_error = base00;
+    error_container = base02;
+    on_error_container = base08;
+    surface = base00;
+    surface_container_low = base01;
+    surface_container = base02;
+    surface_container_high = base02;
+    surface_container_highest = base03;
+    on_surface = base05;
+    on_surface_variant = base04;
+    outline_variant = base03;
+    hover = base0D;
+    on_hover = base00;
+    shadow = base00;
+    scrim = base00;
+  };
+  luciolePalette = {
+    colors = lucioleColors;
+    dark = lucioleColors;
+  };
+  telegramTheme = pkgs.runCommand "stylix-telegram-theme.tdesktop-theme" {
+    nativeBuildInputs = [ pkgs.imagemagick ];
+  } ''
+    mkdir -p "$TMPDIR/theme"
+    cat > "$TMPDIR/theme/colors.tdesktop-theme" <<'EOF'
+    windowBg: ${stylixColors.base00};
+    windowFg: ${stylixColors.base05};
+    windowBgOver: ${stylixColors.base01};
+    windowBgRipple: ${stylixColors.base02};
+    windowFgOver: ${stylixColors.base05};
+    windowSubTextFg: ${stylixColors.base04};
+    windowSubTextFgOver: ${stylixColors.base05};
+    windowBoldFg: ${stylixColors.base06};
+    windowBoldFgOver: ${stylixColors.base06};
+    windowBgActive: ${stylixColors.base0D};
+    windowFgActive: ${stylixColors.base00};
+    windowActiveTextFg: ${stylixColors.base0D};
+    imageBg: ${stylixColors.base00};
+    imageBgTransparent: ${stylixColors.base01};
+    windowShadowFg: #00000066;
+    windowShadowFgFallback: ${stylixColors.base00};
+    menuBg: ${stylixColors.base01};
+    menuBgOver: ${stylixColors.base02};
+    menuBgRipple: ${stylixColors.base02};
+    menuIconFg: ${stylixColors.base04};
+    menuIconFgOver: ${stylixColors.base0D};
+    menuFgDisabled: ${stylixColors.base03};
+    menuSeparatorFg: ${stylixColors.base02};
+    inputBorderFg: ${stylixColors.base03};
+    filterInputBorderFg: ${stylixColors.base0D};
+    placeholderFg: ${stylixColors.base04};
+    placeholderFgActive: ${stylixColors.base0D};
+    tooltipBg: ${stylixColors.base02};
+    tooltipFg: ${stylixColors.base05};
+    tooltipBorderFg: ${stylixColors.base03};
+    titleBg: ${stylixColors.base00};
+    titleFgActive: ${stylixColors.base05};
+    titleFg: ${stylixColors.base04};
+    titleButtonFg: ${stylixColors.base04};
+    titleButtonBgOver: ${stylixColors.base02};
+    titleButtonFgOver: ${stylixColors.base05};
+    dialogsBg: ${stylixColors.base00};
+    dialogsNameFg: ${stylixColors.base05};
+    dialogsDateFg: ${stylixColors.base04};
+    dialogsTextFg: ${stylixColors.base04};
+    dialogsBgOver: ${stylixColors.base01};
+    dialogsNameFgOver: ${stylixColors.base05};
+    dialogsTextFgOver: ${stylixColors.base05};
+    dialogsBgActive: ${stylixColors.base02};
+    dialogsNameFgActive: ${stylixColors.base05};
+    dialogsTextFgActive: ${stylixColors.base05};
+    dialogsUnreadBg: ${stylixColors.base0D};
+    dialogsUnreadFg: ${stylixColors.base00};
+    dialogsSentIconFg: ${stylixColors.base0D};
+    searchedBarBg: ${stylixColors.base01};
+    searchedBarFg: ${stylixColors.base05};
+    topBarBg: ${stylixColors.base00};
+    sideBarBg: ${stylixColors.base00};
+    sideBarBgActive: ${stylixColors.base02};
+    sideBarBgRipple: ${stylixColors.base0D}44;
+    sideBarTextFg: ${stylixColors.base04};
+    sideBarIconFg: ${stylixColors.base04};
+    sideBarTextFgActive: ${stylixColors.base0D};
+    sideBarIconFgActive: ${stylixColors.base0D};
+    sideBarBadgeBg: ${stylixColors.base0D};
+    sideBarBadgeBgMuted: ${stylixColors.base02};
+    sideBarBadgeFg: ${stylixColors.base00};
+    msgInBg: ${stylixColors.base01};
+    msgInBgSelected: ${stylixColors.base02};
+    msgOutBg: ${stylixColors.base0D};
+    msgOutBgSelected: ${stylixColors.base0C};
+    msgInShadow: #00000033;
+    msgOutShadow: #00000033;
+    historySystemBg: ${stylixColors.base02}dd;
+    historySystemBgSelected: ${stylixColors.base03};
+    historySystemFg: ${stylixColors.base05};
+    historyTextInFg: ${stylixColors.base05};
+    historyTextOutFg: ${stylixColors.base00};
+    msgInDateFg: ${stylixColors.base04};
+    msgOutDateFg: ${stylixColors.base00};
+    msgInReplyBarColor: ${stylixColors.base0D};
+    msgOutReplyBarColor: ${stylixColors.base00};
+    historyComposeAreaBg: ${stylixColors.base00};
+    historyComposeAreaFg: ${stylixColors.base05};
+    historyComposeIconFg: ${stylixColors.base04};
+    historyComposeIconFgOver: ${stylixColors.base0D};
+    historySendIconFg: ${stylixColors.base0D};
+    activeButtonBg: ${stylixColors.base0D};
+    activeButtonFg: ${stylixColors.base00};
+    activeLineFg: ${stylixColors.base0D};
+    activeLineFgError: ${stylixColors.base08};
+    attentionButtonFg: ${stylixColors.base08};
+    boxBg: ${stylixColors.base00};
+    boxTextFg: ${stylixColors.base05};
+    boxTextFgError: ${stylixColors.base08};
+    contactsBg: ${stylixColors.base00};
+    contactsNameFg: ${stylixColors.base05};
+    contactsStatusFg: ${stylixColors.base04};
+    contactsStatusFgOnline: ${stylixColors.base0B};
+    introBg: ${stylixColors.base00};
+    introTitleFg: ${stylixColors.base05};
+    introDescriptionFg: ${stylixColors.base04};
+    introErrorFg: ${stylixColors.base08};
+    EOF
+    ${pkgs.imagemagick}/bin/magick -size 1x1 "xc:${stylixColors.base00}" "$TMPDIR/theme/tiled.png"
+    ${pkgs.zip}/bin/zip -q -j "$out" "$TMPDIR/theme/colors.tdesktop-theme" "$TMPDIR/theme/tiled.png"
+  '';
   idleStart = pkgs.writeShellScript "drift-idle" ''
     if ! ${lib.getExe' pkgs.procps "pgrep"} -u "$UID" -x drift >/dev/null; then
       exec ${lib.getExe pkgs.kitty} --class drift-screensaver --start-as=fullscreen \
@@ -36,6 +178,7 @@ in
 {
   imports = [
     inputs.stylix.homeModules.default
+    ./firefox.nix
     ./programs.nix
     ./stylix.nix
     (if useNoctalia then inputs.noctalia.homeModules.default else inputs.dms.homeModules.default)
@@ -61,10 +204,17 @@ in
     enable = true;
     configFile = {
       "drift/config.toml".source = ./dotfiles/drift/config.toml;
+      "luciole/colors.toml".source =
+        (pkgs.formats.toml { }).generate "luciole-colors.toml" luciolePalette;
       "fastfetch/config.jsonc".text = builtins.replaceStrings [ "@desktopShell@" ] [ desktopShell ] (
         builtins.readFile ./dotfiles/fastfetch/config.jsonc
       );
       "fastfetch/custom_logo.txt".source = ./dotfiles/fastfetch/custom_logo.txt;
+      "xfce4/helpers.rc".text = ''
+        WebBrowser=firefox
+        FileManager=thunar
+        TerminalEmulator=kitty
+      '';
       "niri/config.kdl".text =
         builtins.replaceStrings (map (name: "@${name}@") (
           builtins.attrNames palette
@@ -87,6 +237,8 @@ in
       "dms/firefox.css".source = ./dotfiles/dms/firefox.css;
     };
   };
+
+  xdg.dataFile."telegram-themes/stylix.tdesktop-theme".source = telegramTheme;
 
   services.swayidle = {
     enable = true;
@@ -147,6 +299,11 @@ in
         };
       };
 
-  systemd.user.services.${if useNoctalia then "noctalia" else "dms"}.Unit.ConditionEnvironment =
-    "XDG_CURRENT_DESKTOP=niri";
+  systemd.user.services.${if useNoctalia then "noctalia" else "dms"}.Unit = {
+    ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
+  }
+  // lib.optionalAttrs useNoctalia {
+    Conflicts = [ "swaync.service" ];
+    After = [ "swaync.service" ];
+  };
 }

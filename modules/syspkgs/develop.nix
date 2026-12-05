@@ -6,6 +6,9 @@
 }: {
   environment.systemPackages = with pkgs; [
     git
+    vscode
+    antigravity-ide
+    codex
     cargo
     rustc
     insomnia

@@ -83,6 +83,7 @@ window-rule {
     match app-id="^Flowblade$"
     match app-id="^antigravity-ide$"
     match app-id="^be.alexandervanhee.gradia$"
+    match app-id=r#"(?i).*anydesk.*"#
 
     open-maximized true
 }
@@ -97,6 +98,12 @@ window-rule {
     match app-id="^org.gnome.Loupe$"
     match app-id="^org.gnome.Showtime$"
 
+    open-floating true
+}
+
+// 1C windows
+window-rule {
+    match app-id=r#"^1cv8.*$"#
     open-floating true
 }
 

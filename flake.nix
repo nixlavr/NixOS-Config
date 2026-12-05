@@ -5,7 +5,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     onec-devkit.url = "github:NixLavr/1C-NixOS-DevKit";
+    luciole.url = "github:noctalia-dev/luciole";
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +36,7 @@
       url = "github:AvengeMedia/dms-plugins";
       flake = false;
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs = {

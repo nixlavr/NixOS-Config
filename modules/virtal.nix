@@ -5,24 +5,23 @@
   ...
 }:
 {
-  # programs.virt-manager.enable = true;
-  # users.groups.libvirtd.members = [
-  #   "lavr"
-  #   "adbusers"
-  # ];
+  programs.virt-manager.enable = true;
+
+  users.groups.libvirtd.members = [
+    "lavr"
+    "adbusers"
+  ];
+
   virtualisation = {
     docker.enable = true;
-    # libvirtd.enable = true;
+    libvirtd = {
+      enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
+        runAsRoot = true;
+        swtpm.enable = true; # Optional: needed for Windows 11 TPM
+      };
+    };
     # spiceUSBRedirection.enable = true;
   };
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "lavr" ];
-  # virtualisation.virtualbox.host.enableExtensionPack = true;
-  # #k3s
-  # networking.firewall.allowedTCPPorts = [
-  #   6443
-  # ];
-  # services.k3s.enable = true;
-  # services.k3s.role = "server";
-
 }

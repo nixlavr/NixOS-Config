@@ -7,7 +7,7 @@
     ../modules/syspkgs/default.nix
     ../modules/syspkgs/niri.nix
     ../modules/niri.nix
-#    ../modules/onec.nix
+    ../modules/onec.nix
   ];
   programs.zsh = {
     autosuggestions.enable = lib.mkForce false;

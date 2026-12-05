@@ -8,7 +8,8 @@ let
   grub-theme = import ../pkgs/grub-theme.nix { inherit pkgs; };
 in
 {
-  # boot.kernelPackages = pkgs.linuxPackages_cachyos;
+  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
   boot.supportedFilesystems = [ "ntfs" ];
   boot.loader = {
     efi = {
