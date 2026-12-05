@@ -6,7 +6,7 @@
   ...
 }:
 let
-  flakeDir = "${config.home.homeDirectory}/NixOS-Config";
+  flakeDir = "${config.home.homeDirectory}/.system";
 in
 {
   home.packages = with pkgs; [
@@ -83,7 +83,6 @@ in
         cls = "clear";
         hw = "home-manager switch -b pre-dotfiles --flake ${flakeDir}#lavr";
         hw-dms = "home-manager switch -b pre-dotfiles --flake ${flakeDir}#lavr-dms";
-        nw = "nh os switch ${flakeDir} -H Niri";
         zshconfig = "\${EDITOR:-nano} ${flakeDir}/home/programs.nix";
         niriconf = "\${EDITOR:-nano} ${flakeDir}/home/dotfiles/niri/${desktopShell}_config.kdl";
         fpi = "flatpak install flathub";
