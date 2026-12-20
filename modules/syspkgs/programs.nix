@@ -26,7 +26,7 @@
     inputs.llm-agents.packages.${system}.orca
     inputs.llm-agents.packages.${system}.rea
     inputs.llm-agents.packages.${system}.claude-code
-    inputs.onec-devkit.packages.${system}.onec-edt
+    #inputs.onec-devkit.packages.${system}.onec-edt
     #inputs.llm-agents.packages.${system}.antigravity-cli
     anydesk
   ];
