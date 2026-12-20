@@ -3,8 +3,7 @@
   config,
   inputs,
   ...
-}:
-{
+}: {
   imports = [
     ../modules/boot.nix
     ../modules/network.nix

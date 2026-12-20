@@ -7,11 +7,14 @@
 }: {
   environment.systemPackages = with pkgs; [
     gimp
+    drawio
+    upscayl
     blender
     keepassxc
     qbittorrent
     filezilla
     discord
+    chromium
     telegram-desktop
     kdePackages.okular
     kitty
@@ -23,8 +26,8 @@
     inputs.llm-agents.packages.${system}.orca
     inputs.llm-agents.packages.${system}.rea
     inputs.llm-agents.packages.${system}.claude-code
-#    inputs.llm-agents.packages.${system}.codex
-    inputs.llm-agents.packages.${system}.antigravity-cli
+    inputs.onec-devkit.packages.${system}.onec-edt
+    #inputs.llm-agents.packages.${system}.antigravity-cli
     anydesk
   ];
 }

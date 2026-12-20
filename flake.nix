@@ -3,8 +3,15 @@
 {
   description = "Nix Lavr Config";
 
+  nixConfig = {
+    extra-substituters = [ "https://cache.lantian.pub/lantian" ];
+    extra-trusted-public-keys = [
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+    ];
+  };
+
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.follows = "nix-cachyos-kernel/nixpkgs";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     onec-devkit.url = "github:NixLavr/1C-NixOS-DevKit";
     luciole.url = "github:noctalia-dev/luciole";

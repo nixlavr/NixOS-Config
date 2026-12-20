@@ -13,6 +13,6 @@
     ../modules/onec.nix
   ];
   programs.zsh.shellAliases = {
-    nw = "nh os switch $FLAKE -H Plasma";
+    nw = "sudo nixos-rebuild switch --accept-flake-config --flake $FLAKE#Plasma";
   };
 }

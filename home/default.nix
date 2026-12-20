@@ -11,6 +11,25 @@ let
   fonts = config.stylix.fonts;
   cursor = config.home.pointerCursor;
   stylixColors = config.lib.stylix.colors.withHashtag;
+  lutgenColors = map (name: builtins.getAttr name stylixColors) [
+    "base00"
+    "base01"
+    "base02"
+    "base03"
+    "base04"
+    "base05"
+    "base06"
+    "base07"
+    "base08"
+    "base09"
+    "base0A"
+    "base0B"
+    "base0C"
+    "base0D"
+    "base0E"
+    "base0F"
+  ];
+  wallpaper = "${config.home.homeDirectory}/Pictures/wallpapers/wall.png";
   # The shells scale text from a 14 px baseline. A point is 4/3 CSS pixels.
   shellFontScale = fonts.sizes.desktop * 4.0 / (3 * 14);
   niriConfig =
@@ -179,8 +198,10 @@ in
   imports = [
     inputs.stylix.homeModules.default
     ./firefox.nix
+    ./nvim.nix
     ./programs.nix
     ./stylix.nix
+    ./vscode.nix
     (if useNoctalia then inputs.noctalia.homeModules.default else inputs.dms.homeModules.default)
   ];
 
@@ -190,7 +211,6 @@ in
     stateVersion = "26.05";
 
     file = {
-      "Pictures/wallpapers/bloom.jpg".source = ./assets/bloom.jpg;
       "Pictures/brave-bg/brave-catppuccin-macchiato-bg.png".source =
         ./assets/brave-catppuccin-macchiato-bg.png;
       "Pictures/logos" = {
@@ -199,6 +219,23 @@ in
       };
     };
   };
+
+  home.activation.recolorStylixWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    wallpaper=${lib.escapeShellArg wallpaper}
+    temporary="$wallpaper.tmp.$$.png"
+    mkdir -p "$(dirname "$wallpaper")"
+    ${lib.getExe pkgs.lutgen} apply --preserve \
+      --output "$temporary" \
+      ${lib.escapeShellArg (toString config.stylix.image)} \
+      -- ${lib.escapeShellArgs lutgenColors}
+    mv "$temporary" "$wallpaper"
+    rm -f "${config.home.homeDirectory}/Pictures/wallpapers/bloom.jpg"
+    ${lib.optionalString useNoctalia ''
+      if ${lib.getExe' pkgs.systemd "systemctl"} --user is-active --quiet noctalia.service; then
+        ${lib.getExe pkgs.noctalia} msg wallpaper-set "$wallpaper"
+      fi
+    ''}
+  '';
 
   xdg = {
     enable = true;

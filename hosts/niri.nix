@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}: {
+{lib, ...}: {
   imports = [
     ../modules/default.nix
     ../modules/syspkgs/default.nix
@@ -12,6 +9,6 @@
   programs.zsh = {
     autosuggestions.enable = lib.mkForce false;
     ohMyZsh.enable = lib.mkForce false;
-    shellAliases.nw = "nh os switch $FLAKE -H Niri";
+    shellAliases.nw = "sudo nixos-rebuild switch --accept-flake-config --flake $FLAKE#Niri";
   };
 }

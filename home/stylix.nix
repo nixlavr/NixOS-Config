@@ -1,13 +1,16 @@
-{ desktopShell, pkgs, ... }:
 {
+  desktopShell,
+  pkgs,
+  ...
+}: {
   fonts.fontconfig.enable = true;
 
   stylix = {
     enable = true;
     autoEnable = false;
     polarity = "dark";
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/rose-pine.yaml";
-    image = ./assets/bloom.jpg;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    image = ./assets/wall.png;
 
     cursor = {
       package = pkgs.kdePackages.breeze;
@@ -45,9 +48,11 @@
       fuzzel.enable = true;
       gtk.enable = true;
       kitty.enable = true;
+      neovim.enable = true;
       noctalia.enable = desktopShell == "noctalia";
       qt.enable = true;
       swaylock.enable = true;
+      vscode.enable = true;
     };
   };
 }

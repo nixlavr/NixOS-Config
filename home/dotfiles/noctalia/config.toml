@@ -8,7 +8,7 @@ order = [ "default" ]
     end = [ "tray", "printer", "notifications", "temp", "ram", "network", "keyboard_layout", "volume", "battery", "clock" ]
     margin_ends = 0
     padding = 10
-    position = "bottom"
+    position = "top"
     radius = 0
     radius_bottom_left = 0
     radius_bottom_right = 0
@@ -22,7 +22,7 @@ order = [ "default" ]
         scroll_up = "workspace-switch prev"
 
 [battery]
-warning_threshold = 40
+warning_threshold = 20
 
 [control_center]
 hidden_tabs = [ "monitor", "screen-time" ]
