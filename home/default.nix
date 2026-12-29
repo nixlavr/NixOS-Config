@@ -187,12 +187,6 @@ let
     ${pkgs.imagemagick}/bin/magick -size 1x1 "xc:${stylixColors.base00}" "$TMPDIR/theme/tiled.png"
     ${pkgs.zip}/bin/zip -q -j "$out" "$TMPDIR/theme/colors.tdesktop-theme" "$TMPDIR/theme/tiled.png"
   '';
-  idleStart = pkgs.writeShellScript "drift-idle" ''
-    if ! ${lib.getExe' pkgs.procps "pgrep"} -u "$UID" -x drift >/dev/null; then
-      exec ${lib.getExe pkgs.kitty} --class drift-screensaver --start-as=fullscreen \
-        ${lib.getExe pkgs.drift}
-    fi
-  '';
 in
 {
   imports = [
@@ -276,22 +270,6 @@ in
   };
 
   xdg.dataFile."telegram-themes/stylix.tdesktop-theme".source = telegramTheme;
-
-  services.swayidle = {
-    enable = true;
-    timeouts = [
-      {
-        timeout = 120;
-        command = toString idleStart;
-        resumeCommand = "${lib.getExe' pkgs.procps "pkill"} -u ${config.home.username} -x drift || true";
-      }
-    ];
-  };
-
-  systemd.user.services.swayidle.Unit.ConditionEnvironment = lib.mkForce [
-    "WAYLAND_DISPLAY"
-    "XDG_CURRENT_DESKTOP=niri"
-  ];
 
   programs =
     if useNoctalia then
