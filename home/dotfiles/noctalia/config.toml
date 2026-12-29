@@ -3,9 +3,9 @@ order = [ "default" ]
 
     [bar.default]
     capsule_radius = 0
-    center = []
+    center = [ "taskbar" ]
     concave_edge_corners = false
-    end = [ "tray", "printer", "notifications", "temp", "ram", "network", "keyboard_layout", "volume", "battery", "clock" ]
+    end = [ "tray", "net_down", "net_up", "printer", "notifications", "temp", "cpu", "ram", "network", "keyboard_layout", "volume", "battery", "clock" ]
     margin_ends = 0
     padding = 10
     position = "top"
@@ -13,7 +13,7 @@ order = [ "default" ]
     radius_bottom_left = 0
     radius_bottom_right = 0
     show_on_workspace_switch = false
-    start = [ "launcher", "workspaces", "taskbar" ]
+    start = [ "launcher", "workspaces" ]
     widget_spacing = 12
 
         [bar.default.dead_zone.actions]
@@ -66,7 +66,7 @@ temperature_day = 10000
 temperature_night = 5000
 
 [notification]
-position = "bottom_right"
+position = "top_center"
 follow_focused_output = true
 width = 344
 border = true
@@ -94,7 +94,7 @@ directory = "~/Videos/sr"
 video_source = "portal"
 
 [plugins]
-enabled = [ "andrewdems/printers", "noctalia/screen_recorder" ]
+enabled = [ "andrewdems/printers", "noctalia/screen_recorder", "dotfiles/workspace-preview" ]
 
 [shell]
 button_borders = false
@@ -196,8 +196,7 @@ transition_on_startup = true
 mirrored = false
 
 [widget.battery]
-display_mode = "graphic"
-scale = 0.69999999999999996
+display_mode = "glyph"
 
 [widget.clock]
 format = "|  {:%d %a} · {:%H:%M}"
@@ -212,11 +211,28 @@ custom_image = "~/Pictures/logos/windows-11-gradient.svg"
 enabled = false
 scale = 1.1500000000000001
 
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+show_value = true
+
 [widget.keyboard_layout]
 display = "short"
 hide_when_single_layout = false
 show_glyph = false
 show_label = true
+
+[widget.net_down]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+network_speed_compact = true
+
+[widget.net_up]
+type = "sysmon"
+stat = "net_tx"
+visualization = "none"
+network_speed_compact = true
 
 [widget.network]
 show_label = false
@@ -228,7 +244,7 @@ hide_when_no_unread = true
 type = "andrewdems/printers:printer"
 
 [widget.ram]
-show_value = false
+show_value = true
 stat = "ram_pct"
 
 [widget.taskbar]
@@ -238,13 +254,10 @@ only_active_workspace = true
 pinned_opacity = 1.0
 
 [widget.temp]
-show_value = false
+show_value = true
 
 [widget.volume]
 show_label = false
 
 [widget.workspaces]
-active_pill_size = 1.5
-empty_color = "surface"
-focused_output_only = true
-occupied_color = "surface_container_high"
+type = "dotfiles/workspace-preview:pills"

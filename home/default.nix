@@ -38,6 +38,7 @@ let
   noctaliaPlugins = pkgs.linkFarm "noctalia-dotfiles-plugins" {
     printers = inputs.noctalia-community-plugins + "/printers";
     screen_recorder = inputs.noctalia-official-plugins + "/screen_recorder";
+    workspace-preview = ./dotfiles/noctalia/plugins/workspace-preview;
   };
   palette = with config.lib.stylix.colors.withHashtag; {
     backdrop = base00;
@@ -294,6 +295,7 @@ in
           extraPackages = [
             pkgs.cups
             pkgs.gpu-screen-recorder
+            pkgs.grim
             pkgs.system-config-printer
             pkgs.xdg-utils
           ];

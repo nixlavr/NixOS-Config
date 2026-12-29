@@ -1,0 +1,26 @@
+id           = "dotfiles/workspace-preview"
+name         = "Workspace Preview"
+version      = "1.0.0"
+plugin_api   = 54
+author       = "dotfiles"
+icon         = "layout-grid"
+description  = "Workspace pills that show a preview of the workspace on hover."
+dependencies = ["grim"]
+
+[[widget]]
+id    = "pills"
+entry = "widget.luau"
+hover_highlight = false
+
+  [widget.actions]
+  scroll_up   = "workspace-switch prev"
+  scroll_down = "workspace-switch next"
+
+# Never takes the pointer, so the pill under it stays hovered.
+[[layer]]
+id            = "preview"
+entry         = "preview.luau"
+layer         = "overlay"
+anchors       = ["top", "left"]
+keyboard      = "none"
+click_through = true
