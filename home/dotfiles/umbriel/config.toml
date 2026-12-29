@@ -281,7 +281,7 @@ title_bar = "on"
 # Applications
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+D" = { action = "spawn fuzzel", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Super+Alt+S" = { action = "spawn pkill orca || exec orca", allow_when_locked = true, repeat = false }
@@ -421,6 +421,8 @@ title_bar = "on"
 "Mod+G" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 # Lay the floating windows out like the Master layout; they stay floating.
 "Mod+Shift+G" = { action = "workspace-arrange master", repeat = false }
+# Master tiling and back to scrolling.
+"Mod+P" = { action = "workspace-set-layout toggle scrolling master", repeat = false }
 # Mod+Shift+H floats only the focused window, same as Mod+V.
 "Mod+Shift+H" = { action = "window-toggle-floating", repeat = false }
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
