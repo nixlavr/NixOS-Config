@@ -45,6 +45,9 @@ let
     focused = base0D;
     subtle = base02;
     urgent = base08;
+    text = base05;
+    muted = base04;
+    warning = base0A;
   };
   lucioleColors = with config.lib.stylix.colors.withHashtag; {
     primary = base0D;
@@ -263,6 +266,16 @@ in
         + builtins.readFile ./dotfiles/niri/thunar.kdl
         + "\n"
         + builtins.readFile ./dotfiles/niri/binds.kdl;
+      "umbriel/config.toml".text =
+        builtins.replaceStrings (map (name: "@${name}@") (
+          builtins.attrNames palette
+        )) (builtins.attrValues palette) (builtins.readFile ./dotfiles/umbriel/config.toml)
+        + ''
+
+          [input.cursor]
+          theme = ${builtins.toJSON cursor.name}
+          size = ${toString cursor.size}
+        '';
     }
     // lib.optionalAttrs (!useNoctalia) {
       "dms/firefox.css".source = ./dotfiles/dms/firefox.css;
@@ -315,7 +328,11 @@ in
       };
 
   systemd.user.services.${if useNoctalia then "noctalia" else "dms"}.Unit = {
-    ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
+    # "|" makes these alternatives instead of requiring both.
+    ConditionEnvironment = [
+      "|XDG_CURRENT_DESKTOP=niri"
+      "|XDG_CURRENT_DESKTOP=umbriel"
+    ];
   }
   // lib.optionalAttrs useNoctalia {
     Conflicts = [ "swaync.service" ];
