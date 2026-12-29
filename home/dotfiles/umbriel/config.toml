@@ -414,6 +414,8 @@ title_bar = "on"
 # Floating
 # Mod+G floats the whole workspace with title bars; again to tile it back.
 "Mod+G" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
+# Lay the floating windows out like the Master layout; they stay floating.
+"Mod+Shift+G" = { action = "workspace-arrange master", repeat = false }
 # Mod+Shift+H floats only the focused window, same as Mod+V.
 "Mod+Shift+H" = { action = "window-toggle-floating", repeat = false }
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
