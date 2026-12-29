@@ -58,6 +58,8 @@
       inherit system;
       config = {
         allowUnfree = true;
+        # Only used to build vue-language-server, which pins this pnpm version.
+        permittedInsecurePackages = ["pnpm-11.27.0"];
       };
     };
     mkHome = desktopShell:

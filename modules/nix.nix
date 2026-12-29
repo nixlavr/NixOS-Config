@@ -26,6 +26,9 @@
       ];
     };
   };
+  nixpkgs.config.permittedInsecurePackages = [
+    "pnpm-11.27.0"
+  ];
   documentation = {
     enable = true;
     doc.enable = false;
