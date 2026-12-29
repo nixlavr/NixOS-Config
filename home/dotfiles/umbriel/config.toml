@@ -95,6 +95,9 @@ prefer_no_csd = true
 border_width = 3
 corner_radius = 4
 
+[appearance.title_bar]
+title_align = "center"
+
 [appearance.shadow]
 enabled = true
 softness = 30
