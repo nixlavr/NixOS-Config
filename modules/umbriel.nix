@@ -4,7 +4,7 @@
   inputs,
   ...
 }: {
-  imports = [./noctalia-greeter.nix];
+  imports = [./noctalia-greeter.nix ./grub-theme.nix];
 
   services = {
     gvfs.enable = true;
