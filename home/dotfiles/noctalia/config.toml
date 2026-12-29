@@ -85,6 +85,8 @@ position = "bottom_center"
 
 [plugin_settings."andrewdems/printers"]
 panel_placement = "floating"
+panel_position = "top_right"
+panel_open_near_click = false
 
 [plugin_settings."noctalia/screen_recorder"]
 audio_source = "default_output"
@@ -126,14 +128,14 @@ time_format = "{:%H:%M}"
     [shell.panel]
     borders = false
     control_center_placement = "floating"
-    control_center_position = "bottom_right"
+    control_center_position = "top_right"
     open_near_click_control_center = true
     open_near_click_launcher = true
     session_placement = "floating"
     session_position = "bottom_center"
     transparency_mode = "solid"
     wallpaper_placement = "floating"
-    wallpaper_position = "bottom_right"
+    wallpaper_position = "top_right"
 
     [shell.screenshot]
     directory = "~/Pictures/Screenshots"
