@@ -97,6 +97,7 @@ corner_radius = 4
 
 [appearance.title_bar]
 title_align = "center"
+button_glyph = "always"
 
 [appearance.shadow]
 enabled = true
@@ -126,6 +127,7 @@ unfocused = "@unfocused@"
 [colors.tab_bar]
 urgent = "@urgent@"
 
+# Umbriel always lightens a hovered button itself; only its symbol can go darker.
 [colors.title_bar]
 background = "@subtle@"
 background_unfocused = "@unfocused@"
@@ -133,13 +135,13 @@ text = "@text@"
 text_unfocused = "@muted@"
 close = "@urgent@"
 close_glyph = "@backdrop@"
-close_glyph_hover = "@backdrop@"
+close_glyph_hover = "#000000"
 maximize = "@focused@"
 maximize_glyph = "@backdrop@"
-maximize_glyph_hover = "@backdrop@"
+maximize_glyph_hover = "#000000"
 minimize = "@warning@"
 minimize_glyph = "@backdrop@"
-minimize_glyph_hover = "@backdrop@"
+minimize_glyph_hover = "#000000"
 
 [colors.overview]
 background_tint = "@unfocused@"
