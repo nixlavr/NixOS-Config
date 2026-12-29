@@ -13,6 +13,12 @@
     ${lib.getExe pkgs.lutgen} apply --preserve --output "$out" ${image} \
       -- ${lib.escapeShellArgs (map (d: colors."base0${d}") (lib.stringToCharacters "0123456789ABCDEF"))}
   '';
+  greeter = config.services.displayManager.noctalia-greeter.package;
+  # The greeter has no logo setting; it loads "noctalia.svg" from its assets.
+  assets = pkgs.runCommand "greeter-assets" {} ''
+    cp -r --no-preserve=mode ${greeter}/share/noctalia-greeter/assets "$out"
+    cp ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg "$out/noctalia.svg"
+  '';
 in {
   imports = [
     inputs.stylix.nixosModules.stylix
@@ -47,6 +53,8 @@ in {
         wallpaper = {
           path = "${wallpaper}";
           fill_mode = "crop";
+          # 0.0 (off) to 1.0.
+          blur = 0.75;
         };
         # Same roles as Stylix's own Noctalia target.
         palette = with colors; {
@@ -71,10 +79,22 @@ in {
     };
   };
 
+  # The greeter asks AccountsService for the avatar. The picture has to be outside
+  # the home directory, which the greeter user cannot read.
+  services.accounts-daemon.enable = true;
+  systemd.tmpfiles.settings."10-greeter-avatar"."/var/lib/AccountsService/users/lavr"."f+" = {
+    mode = "0600";
+    user = "root";
+    group = "root";
+    argument = "[User]\nIcon=${../home/assets/avatar.jpg}\nSystemAccount=false\n";
+  };
+
   # The nixpkgs module does not tell the greeter where NixOS keeps session files.
+  # The assets directory carries the NixOS logo.
   services.greetd.settings.default_session.command = lib.concatStringsSep " " [
     (lib.getExe' pkgs.coreutils "env")
     "XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share:/run/current-system/sw/share"
-    (lib.getExe' config.services.displayManager.noctalia-greeter.package "noctalia-greeter-session")
+    "NOCTALIA_GREETER_ASSETS_DIR=${assets}"
+    (lib.getExe' greeter "noctalia-greeter-session")
   ];
 }
