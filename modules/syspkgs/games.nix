@@ -8,12 +8,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    mangohud
-    wine
-    goverlay
-    heroic
-    prismlauncher
-    hydralauncher
     # (vintagestory.overrideAttrs (oldAttrs: {
     #   src = ./vs_client_linux-x64_1.20.12.tar.gz;
     # }))

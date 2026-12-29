@@ -14,7 +14,6 @@
     lutgen
     sddm-astronaut
     wl-clipboard
-    waypaper
     swaynotificationcenter
     kitty
     qt6Packages.qt6ct
@@ -22,11 +21,11 @@
     kdePackages.qtstyleplugin-kvantum
     xwayland-satellite
   ];
- # programs.thunar.enable = true;
- # programs.thunar.plugins = with pkgs.xfce; [
- #   thunar-archive-plugin
- #   thunar-volman
- #  ];
+  # programs.thunar.enable = true;
+  # programs.thunar.plugins = with pkgs.xfce; [
+  #   thunar-archive-plugin
+  #   thunar-volman
+  #  ];
 
   # Essential services for mounting, trash, and thumbnails
   services.gvfs.enable = true; # Mount, trash, and trashcan support

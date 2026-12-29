@@ -8,14 +8,12 @@
     git
     antigravity-cli
     vscode
-    codex
     cargo
     rustc
     insomnia
     go
     ghidra-bin
     nodejs
-    godot-mono
     python3
     mono
     nixfmt-rfc-style
