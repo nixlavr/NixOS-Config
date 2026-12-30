@@ -31,6 +31,9 @@ scroll_factor = 0.5
 [input.focus]
 follows_mouse = "sloppy"
 follows_mouse_max_scroll = 0.0
+# Hovering only focuses. Otherwise a small floating window vanishes behind a big one
+# as soon as the pointer leaves it. Clicks and keybinds still raise.
+hover_raises = false
 
 [hot_corners.top_left]
 enabled = true
@@ -47,11 +50,12 @@ position = [0, 0]
 focus_at_startup = true
 min_workspaces = 5
 
-# eDP-1 is 1920 wide at scale 1; niri's x=1536 overlapped it.
+# eDP-1 is 1920 wide at scale 1. The 1px gap makes the side between the monitors a
+# real edge of each one; when they touch, Umbriel delays the drop zones there.
 [output.DP-1]
 mode = "1920x1080@120"
 scale = 1.0
-position = [1920, 0]
+position = [1921, 0]
 
 # ==================================================
 # Layout & Visuals
