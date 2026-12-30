@@ -199,6 +199,7 @@ in
     ./nvim.nix
     ./programs.nix
     ./stylix.nix
+    ./window-buttons.nix
     ./vscode.nix
     (if useNoctalia then inputs.noctalia.homeModules.default else inputs.dms.homeModules.default)
   ];
