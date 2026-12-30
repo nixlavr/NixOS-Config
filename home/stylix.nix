@@ -1,5 +1,5 @@
 {desktopShell, ...}: {
-  imports = [./stylix-theme.nix];
+  imports = [./stylix-theme.nix ./qt.nix];
 
   fonts.fontconfig.enable = true;
 
@@ -12,7 +12,6 @@
     kitty.enable = true;
     neovim.enable = true;
     noctalia.enable = desktopShell == "noctalia";
-    qt.enable = true;
     swaylock.enable = true;
     vscode.enable = true;
   };
