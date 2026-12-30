@@ -571,11 +571,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797784482,
-        "narHash": "sha256-iAJER8cXXmrXAlKnh2HxkFpmJ9IPm8A2W0cw9FFsmkI=",
+        "lastModified": 1798605732,
+        "narHash": "sha256-5GSNw2WHUKYq515HK+bnyfMy6wu492eF8ebFPKDsIbA=",
         "owner": "NixLavr",
         "repo": "1C-NixOS-DevKit",
-        "rev": "b0c0b742b8b45c26835896b78cb6c8f690fc4de8",
+        "rev": "3f849755e7bd7dbc332a2e396344d5d79f46537d",
         "type": "github"
       },
       "original": {
