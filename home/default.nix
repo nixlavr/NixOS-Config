@@ -241,6 +241,11 @@ in
       "drift/config.toml".source = ./dotfiles/drift/config.toml;
       "luciole/colors.toml".source =
         (pkgs.formats.toml { }).generate "luciole-colors.toml" luciolePalette;
+      # Base settings; the ones changed in Luciole itself go to settings.toml. Archives
+      # open in the default application, Ark (../modules/syspkgs/niri.nix).
+      "luciole/config.toml".source = (pkgs.formats.toml { }).generate "luciole-config.toml" {
+        browser.browse_archives = false;
+      };
       "fastfetch/config.jsonc".text = builtins.replaceStrings [ "@desktopShell@" ] [ desktopShell ] (
         builtins.readFile ./dotfiles/fastfetch/config.jsonc
       );
@@ -284,6 +289,14 @@ in
   };
 
   xdg.dataFile."telegram-themes/stylix.tdesktop-theme".source = telegramTheme;
+
+  # Luciole's Scripts menu: Ark in place of the built-in Compress and Extract.
+  xdg.dataFile."luciole/scripts/Ark: сжать".source = pkgs.writeShellScript "ark-compress" ''
+    exec ark --add --changetofirstpath --dialog "$@"
+  '';
+  xdg.dataFile."luciole/scripts/Ark: распаковать сюда".source = pkgs.writeShellScript "ark-extract" ''
+    exec ark --batch --autodestination --autosubfolder "$@"
+  '';
 
   programs =
     if useNoctalia then

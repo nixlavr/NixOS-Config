@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   inputs,
   ...
@@ -21,6 +22,23 @@
     kdePackages.qtstyleplugin-kvantum
     xwayland-satellite
   ];
+  # Luciole claims these too and would otherwise open archives itself.
+  xdg.mime.defaultApplications = lib.genAttrs [
+    "application/zip"
+    "application/x-7z-compressed"
+    "application/vnd.rar"
+    "application/x-tar"
+    "application/x-compressed-tar"
+    "application/x-bzip-compressed-tar"
+    "application/x-bzip2-compressed-tar"
+    "application/x-xz-compressed-tar"
+    "application/x-zstd-compressed-tar"
+    "application/gzip"
+    "application/x-bzip"
+    "application/x-bzip2"
+    "application/x-xz"
+    "application/zstd"
+  ] (_: "org.kde.ark.desktop");
   # programs.thunar.enable = true;
   # programs.thunar.plugins = with pkgs.xfce; [
   #   thunar-archive-plugin
