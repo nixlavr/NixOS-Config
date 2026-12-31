@@ -9,7 +9,7 @@
       theme = "awesomepanda";
     };
     shellAliases = {
-      hw = "home-manager switch --flake $FLAKE#lavr";
+      hw = "nh home switch -b pre-dotfiles -c lavr $FLAKE";
     };
   };
 

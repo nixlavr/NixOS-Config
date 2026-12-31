@@ -84,8 +84,8 @@ in
       };
       shellAliases = {
         cls = "clear";
-        hw = "home-manager switch -b pre-dotfiles --flake ${flakeDir}#lavr";
-        hw-dms = "home-manager switch -b pre-dotfiles --flake ${flakeDir}#lavr-dms";
+        hw = "nh home switch -b pre-dotfiles -c lavr ${flakeDir}";
+        hw-dms = "nh home switch -b pre-dotfiles -c lavr-dms ${flakeDir}";
         zshconfig = "\${EDITOR:-nano} ${flakeDir}/home/programs.nix";
         niriconf = "\${EDITOR:-nano} ${flakeDir}/home/dotfiles/niri/${desktopShell}_config.kdl";
         fpi = "flatpak install flathub";

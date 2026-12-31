@@ -9,6 +9,6 @@
   programs.zsh = {
     autosuggestions.enable = lib.mkForce false;
     ohMyZsh.enable = lib.mkForce false;
-    shellAliases.nw = "sudo nixos-rebuild switch --accept-flake-config --flake $FLAKE#Niri";
+    shellAliases.nw = "nh os switch --accept-flake-config -H Niri $FLAKE";
   };
 }
