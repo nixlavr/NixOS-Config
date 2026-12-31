@@ -5,7 +5,7 @@ order = [ "default" ]
     capsule_radius = 0
     center = [ "taskbar" ]
     concave_edge_corners = false
-    end = [ "tray", "net_down", "net_up", "printer", "notifications", "temp", "cpu", "ram", "network", "keyboard_layout", "volume", "battery", "clock" ]
+    end = [ "tray", "net_down", "net_up", "printer", "phone", "notifications", "temp", "cpu", "ram", "network", "keyboard_layout", "volume", "battery", "clock" ]
     margin_ends = 0
     padding = 10
     position = "top"
@@ -94,7 +94,7 @@ directory = "~/Videos/sr"
 video_source = "portal"
 
 [plugins]
-enabled = [ "andrewdems/printers", "noctalia/screen_recorder", "dotfiles/workspace-preview" ]
+enabled = [ "andrewdems/printers", "noctalia/screen_recorder", "dotfiles/workspace-preview", "piero-93/battery-power-management", "icefish/phone-connect" ]
 
 [shell]
 button_borders = false
@@ -195,8 +195,11 @@ transition_on_startup = true
 [widget.audio_visualizer]
 mirrored = false
 
+[widget.phone]
+type = "icefish/phone-connect:bar"
+
 [widget.battery]
-display_mode = "glyph"
+type = "piero-93/battery-power-management:widget"
 
 [widget.clock]
 format = "|  {:%d %a} · {:%H:%M}"

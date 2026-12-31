@@ -4,7 +4,7 @@
   inputs,
   ...
 }: {
-  imports = [./noctalia-greeter.nix ./grub-theme.nix];
+  imports = [./noctalia-greeter.nix ./grub-theme.nix ./battery.nix];
 
   services = {
     gvfs.enable = true;
@@ -14,6 +14,8 @@
   };
 
   programs.umbriel.enable = true;
+  # For the Noctalia phone-connect plugin; also opens its ports, 1714-1764.
+  programs.kdeconnect.enable = true;
   security.pam.services.swaylock = {};
 
   environment.sessionVariables = {

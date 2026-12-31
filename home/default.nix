@@ -35,7 +35,23 @@ let
   niriConfig =
     if useNoctalia then ./dotfiles/niri/noctalia_config.kdl else ./dotfiles/niri/dms_config.kdl;
   noctaliaSettings = builtins.fromTOML (builtins.readFile ./dotfiles/noctalia/config.toml);
+  # The plugin's helper needs PyGObject; a full path keeps this Python out of the PATH
+  # of apps started from Noctalia.
+  phoneConnect =
+    let
+      python = pkgs.python3.withPackages (ps: [ ps.pygobject3 ]);
+    in
+    pkgs.runCommand "noctalia-phone-connect" { } ''
+      cp -r --no-preserve=mode ${inputs.noctalia-community-plugins}/phone-connect $out
+      substituteInPlace $out/messaging-service.luau \
+        --replace-fail '"python3"' '"${python}/bin/python3"' \
+        --replace-fail 'exec python3' 'exec ${python}/bin/python3'
+      substituteInPlace $out/connection-service.luau \
+        --replace-fail '"python3"' '"${python}/bin/python3"'
+    '';
   noctaliaPlugins = pkgs.linkFarm "noctalia-dotfiles-plugins" {
+    battery-power-management = inputs.noctalia-community-plugins + "/battery-power-management";
+    phone-connect = phoneConnect;
     printers = inputs.noctalia-community-plugins + "/printers";
     screen_recorder = inputs.noctalia-official-plugins + "/screen_recorder";
     workspace-preview = ./dotfiles/noctalia/plugins/workspace-preview;
@@ -308,10 +324,15 @@ in
           systemd.enable = true;
           extraPackages = [
             pkgs.cups
+            pkgs.glib # gdbus
             pkgs.gpu-screen-recorder
             pkgs.grim
+            pkgs.kdePackages.kdeconnect-kde
+            pkgs.power-profiles-daemon
             pkgs.system-config-printer
+            pkgs.upower
             pkgs.xdg-utils
+            pkgs.zenity
           ];
           settings = noctaliaSettings // {
             accessibility.font_scale = shellFontScale;
