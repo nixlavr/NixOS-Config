@@ -9,17 +9,13 @@
     inputs.luciole.packages.${system}.default
     wayland
     pavucontrol
-    kdePackages.gwenview
     ristretto
     xfce.mousepad
     lutgen
-    sddm-astronaut
     wl-clipboard
     swaynotificationcenter
     kitty
-    qt6Packages.qt6ct
     kdePackages.ark
-    kdePackages.qtstyleplugin-kvantum
     xwayland-satellite
   ];
   # Luciole claims these too and would otherwise open archives itself.

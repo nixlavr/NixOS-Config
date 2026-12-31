@@ -16,7 +16,6 @@
     keepassxc
     qbittorrent
 
-    discord
     chromium
     telegram-desktop
     kdePackages.okular
