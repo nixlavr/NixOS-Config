@@ -1,6 +1,7 @@
 { config, ... }:
 let
-  profile = "mozilla/firefox/v5xzs7iz.default";
+  # The profile marked Default=1 in ~/.config/mozilla/firefox/profiles.ini.
+  profile = "mozilla/firefox/rq3b2xbi.default-1";
   colors = config.lib.stylix.colors.withHashtag;
   font = config.stylix.fonts;
 in
