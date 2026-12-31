@@ -1,0 +1,25 @@
+# Aura Dark, from https://tintdex.afengim.com/en/schemes/aura-dark
+# The page has only the 16 terminal colors. base01, base02, base04 and base06 are
+# shades between its background and text. base03 is a lighter gray than the page's
+# #464646, which is too dark to read as comments and suggestions.
+system: "base16"
+name: "Aura Dark"
+author: "Dalton Menezes"
+variant: "dark"
+palette:
+  base00: "#15141b"
+  base01: "#1f1d28"
+  base02: "#2d2a3d"
+  base03: "#6d6d6d"
+  base04: "#9b9aa0"
+  base05: "#cdccce"
+  base06: "#dddcde"
+  base07: "#edecee"
+  base08: "#ff6767"
+  base09: "#ffca85"
+  base0A: "#ffca85"
+  base0B: "#61ffca"
+  base0C: "#a277ff"
+  base0D: "#a277ff"
+  base0E: "#61ffca"
+  base0F: "#ff6767"

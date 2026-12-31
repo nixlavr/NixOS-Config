@@ -56,6 +56,9 @@ in
         cursor_trail_start_threshold = 5;
         confirm_os_window_close = 0;
       };
+      # Stylix uses base02 here, too dark for the zsh suggestions in some themes.
+      # mkAfter puts it below the Stylix include.
+      extraConfig = lib.mkAfter "color8 ${config.lib.stylix.colors.withHashtag.base03}";
     };
 
     zsh = {
