@@ -234,6 +234,11 @@ match.app_id = [
 default_floating = true
 title_bar = "off"
 
+# Image viewer; it has no title bar of its own, so it keeps Umbriel's.
+[[window_rule]]
+match.app_id = '^(org\.xfce\.)?ristretto$'
+default_floating = true
+
 # 1C windows
 [[window_rule]]
 match.app_id = '^1cv8'
