@@ -290,7 +290,7 @@ title_bar = "on"
 # Applications
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+D" = { action = "spawn pkill -x rofi || exec rofi -show drun", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Super+Alt+S" = { action = "spawn pkill orca || exec orca", allow_when_locked = true, repeat = false }
