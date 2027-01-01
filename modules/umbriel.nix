@@ -14,6 +14,12 @@
   };
 
   programs.umbriel.enable = true;
+  # Password storage for applications, unlocked with the login password.
+  services.gnome = {
+    gnome-keyring.enable = true;
+    # On by default with the keyring; SSH keys stay as they were.
+    gcr-ssh-agent.enable = false;
+  };
   # For the Noctalia phone-connect plugin; also opens its ports, 1714-1764.
   programs.kdeconnect.enable = true;
   security.pam.services.swaylock = {};
