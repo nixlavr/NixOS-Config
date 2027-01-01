@@ -1,0 +1,24 @@
+# Firewatch, from https://tintdex.afengim.com/en/schemes/firewatch
+# The page has only terminal colors; base01 and base06 are shades in between.
+# base02 and base04 are its selection colors, base0E is orange as in its magenta slot.
+system: "base16"
+name: "Firewatch"
+author: "Tintdex"
+variant: "dark"
+palette:
+  base00: "#1e2027"
+  base01: "#272b33"
+  base02: "#2f363e"
+  base03: "#585f6d"
+  base04: "#7d8fa4"
+  base05: "#9ba2b2"
+  base06: "#c1c4d9"
+  base07: "#e6e5ff"
+  base08: "#d95360"
+  base09: "#d55119"
+  base0A: "#dfb563"
+  base0B: "#5ab977"
+  base0C: "#44a8b6"
+  base0D: "#4d89c4"
+  base0E: "#d55119"
+  base0F: "#d55119"

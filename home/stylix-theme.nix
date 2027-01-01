@@ -5,7 +5,7 @@
     enable = true;
     autoEnable = false;
     polarity = "dark";
-    base16Scheme = ./themes/aura-dark.yaml;
+    base16Scheme = ./themes/firewatch.yaml;
     image = ./assets/wall.png;
 
     cursor = {
