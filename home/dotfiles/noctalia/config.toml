@@ -59,7 +59,7 @@ widget_order = []
     [desktop_widgets.widget]
 
 [lockscreen]
-fingerprint = false
+fingerprint = true
 
 [nightlight]
 temperature_day = 10000
