@@ -7,6 +7,10 @@
 }:
 let
   flakeDir = "${config.home.homeDirectory}/.system";
+  # The Stylix colors; fzf-tab does not read FZF_DEFAULT_OPTS.
+  fzfColors = lib.concatStringsSep "," (
+    lib.mapAttrsToList (name: color: "${name}:${color}") config.programs.fzf.colors
+  );
 in
 {
   home.packages = with pkgs; [
@@ -61,10 +65,27 @@ in
       extraConfig = lib.mkAfter "color8 ${config.lib.stylix.colors.withHashtag.base03}";
     };
 
+    # Ctrl+R searches the history, Ctrl+T files, Alt+C folders. Also used by fzf-tab below.
+    fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     zsh = {
       enable = true;
       dotDir = config.home.homeDirectory;
       autosuggestion.enable = true;
+      # After oh-my-zsh (800), which sets up completion and binds Tab itself.
+      # Before fzf (910), which then passes Tab on to fzf-tab.
+      initContent = lib.mkOrder 900 ''
+        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
+        zstyle ':completion:*' menu no
+        zstyle ':completion:*:descriptions' format '[%d]'
+        zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
+        zstyle ':fzf-tab:*' fzf-flags --color=${fzfColors}
+        zstyle ':fzf-tab:*' switch-group '<' '>'
+        zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
+      '';
       oh-my-zsh = {
         enable = true;
         plugins = [ "git" ];
