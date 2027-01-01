@@ -16,9 +16,9 @@
 
     icons = {
       enable = true;
-      package = pkgs.papirus-icon-theme;
-      dark = "Papirus-Dark";
-      light = "Papirus";
+      package = pkgs.flat-remix-icon-theme;
+      dark = "Flat-Remix-Blue-Dark";
+      light = "Flat-Remix-Blue-Light";
     };
 
     fonts = {
