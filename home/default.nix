@@ -100,119 +100,13 @@ let
     colors = lucioleColors;
     dark = lucioleColors;
   };
-  telegramTheme = pkgs.runCommand "stylix-telegram-theme.tdesktop-theme" {
-    nativeBuildInputs = [ pkgs.imagemagick ];
-  } ''
-    mkdir -p "$TMPDIR/theme"
-    cat > "$TMPDIR/theme/colors.tdesktop-theme" <<'EOF'
-    windowBg: ${stylixColors.base00};
-    windowFg: ${stylixColors.base05};
-    windowBgOver: ${stylixColors.base01};
-    windowBgRipple: ${stylixColors.base02};
-    windowFgOver: ${stylixColors.base05};
-    windowSubTextFg: ${stylixColors.base04};
-    windowSubTextFgOver: ${stylixColors.base05};
-    windowBoldFg: ${stylixColors.base06};
-    windowBoldFgOver: ${stylixColors.base06};
-    windowBgActive: ${stylixColors.base0D};
-    windowFgActive: ${stylixColors.base00};
-    windowActiveTextFg: ${stylixColors.base0D};
-    imageBg: ${stylixColors.base00};
-    imageBgTransparent: ${stylixColors.base01};
-    windowShadowFg: #00000066;
-    windowShadowFgFallback: ${stylixColors.base00};
-    menuBg: ${stylixColors.base01};
-    menuBgOver: ${stylixColors.base02};
-    menuBgRipple: ${stylixColors.base02};
-    menuIconFg: ${stylixColors.base04};
-    menuIconFgOver: ${stylixColors.base0D};
-    menuFgDisabled: ${stylixColors.base03};
-    menuSeparatorFg: ${stylixColors.base02};
-    inputBorderFg: ${stylixColors.base03};
-    filterInputBorderFg: ${stylixColors.base0D};
-    placeholderFg: ${stylixColors.base04};
-    placeholderFgActive: ${stylixColors.base0D};
-    tooltipBg: ${stylixColors.base02};
-    tooltipFg: ${stylixColors.base05};
-    tooltipBorderFg: ${stylixColors.base03};
-    titleBg: ${stylixColors.base00};
-    titleFgActive: ${stylixColors.base05};
-    titleFg: ${stylixColors.base04};
-    titleButtonFg: ${stylixColors.base04};
-    titleButtonBgOver: ${stylixColors.base02};
-    titleButtonFgOver: ${stylixColors.base05};
-    dialogsBg: ${stylixColors.base00};
-    dialogsNameFg: ${stylixColors.base05};
-    dialogsDateFg: ${stylixColors.base04};
-    dialogsTextFg: ${stylixColors.base04};
-    dialogsBgOver: ${stylixColors.base01};
-    dialogsNameFgOver: ${stylixColors.base05};
-    dialogsTextFgOver: ${stylixColors.base05};
-    dialogsBgActive: ${stylixColors.base02};
-    dialogsNameFgActive: ${stylixColors.base05};
-    dialogsTextFgActive: ${stylixColors.base05};
-    dialogsUnreadBg: ${stylixColors.base0D};
-    dialogsUnreadFg: ${stylixColors.base00};
-    dialogsSentIconFg: ${stylixColors.base0D};
-    searchedBarBg: ${stylixColors.base01};
-    searchedBarFg: ${stylixColors.base05};
-    topBarBg: ${stylixColors.base00};
-    sideBarBg: ${stylixColors.base00};
-    sideBarBgActive: ${stylixColors.base02};
-    sideBarBgRipple: ${stylixColors.base0D}44;
-    sideBarTextFg: ${stylixColors.base04};
-    sideBarIconFg: ${stylixColors.base04};
-    sideBarTextFgActive: ${stylixColors.base0D};
-    sideBarIconFgActive: ${stylixColors.base0D};
-    sideBarBadgeBg: ${stylixColors.base0D};
-    sideBarBadgeBgMuted: ${stylixColors.base02};
-    sideBarBadgeFg: ${stylixColors.base00};
-    msgInBg: ${stylixColors.base01};
-    msgInBgSelected: ${stylixColors.base02};
-    msgOutBg: ${stylixColors.base0D};
-    msgOutBgSelected: ${stylixColors.base0C};
-    msgInShadow: #00000033;
-    msgOutShadow: #00000033;
-    historySystemBg: ${stylixColors.base02}dd;
-    historySystemBgSelected: ${stylixColors.base03};
-    historySystemFg: ${stylixColors.base05};
-    historyTextInFg: ${stylixColors.base05};
-    historyTextOutFg: ${stylixColors.base00};
-    msgInDateFg: ${stylixColors.base04};
-    msgOutDateFg: ${stylixColors.base00};
-    msgInReplyBarColor: ${stylixColors.base0D};
-    msgOutReplyBarColor: ${stylixColors.base00};
-    historyComposeAreaBg: ${stylixColors.base00};
-    historyComposeAreaFg: ${stylixColors.base05};
-    historyComposeIconFg: ${stylixColors.base04};
-    historyComposeIconFgOver: ${stylixColors.base0D};
-    historySendIconFg: ${stylixColors.base0D};
-    activeButtonBg: ${stylixColors.base0D};
-    activeButtonFg: ${stylixColors.base00};
-    activeLineFg: ${stylixColors.base0D};
-    activeLineFgError: ${stylixColors.base08};
-    attentionButtonFg: ${stylixColors.base08};
-    boxBg: ${stylixColors.base00};
-    boxTextFg: ${stylixColors.base05};
-    boxTextFgError: ${stylixColors.base08};
-    contactsBg: ${stylixColors.base00};
-    contactsNameFg: ${stylixColors.base05};
-    contactsStatusFg: ${stylixColors.base04};
-    contactsStatusFgOnline: ${stylixColors.base0B};
-    introBg: ${stylixColors.base00};
-    introTitleFg: ${stylixColors.base05};
-    introDescriptionFg: ${stylixColors.base04};
-    introErrorFg: ${stylixColors.base08};
-    EOF
-    ${pkgs.imagemagick}/bin/magick -size 1x1 "xc:${stylixColors.base00}" "$TMPDIR/theme/tiled.png"
-    ${pkgs.zip}/bin/zip -q -j "$out" "$TMPDIR/theme/colors.tdesktop-theme" "$TMPDIR/theme/tiled.png"
-  '';
 in
 {
   imports = [
     inputs.stylix.homeModules.default
     ./firefox.nix
     ./nvim.nix
+    ./telegram.nix
     ./programs.nix
     ./stylix.nix
     ./rofi.nix
@@ -306,7 +200,6 @@ in
     };
   };
 
-  xdg.dataFile."telegram-themes/stylix.tdesktop-theme".source = telegramTheme;
 
   # Luciole's Scripts menu: Ark in place of the built-in Compress and Extract.
   xdg.dataFile."luciole/scripts/Ark: сжать".source = pkgs.writeShellScript "ark-compress" ''
