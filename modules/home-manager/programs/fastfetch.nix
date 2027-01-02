@@ -9,9 +9,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     xdg.configFile = {
-      "fastfetch/config.jsonc".text =
-        builtins.replaceStrings ["@desktopShell@"] [config.myHome.desktop.shellName]
-        (builtins.readFile ../../../home/dotfiles/fastfetch/config.jsonc);
+      "fastfetch/config.jsonc".source = ../../../home/dotfiles/fastfetch/config.jsonc;
       "fastfetch/custom_logo.txt".source = ../../../home/dotfiles/fastfetch/custom_logo.txt;
     };
   };

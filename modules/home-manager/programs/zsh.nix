@@ -61,9 +61,8 @@ in {
         shellAliases = {
           cls = "clear";
           hw = "nh home switch -b pre-dotfiles -c lavr ${flakeDir}";
-          hw-dms = "nh home switch -b pre-dotfiles -c lavr-dms ${flakeDir}";
           zshconfig = "\${EDITOR:-nano} ${flakeDir}/modules/home-manager/programs/zsh.nix";
-          niriconf = "\${EDITOR:-nano} ${flakeDir}/home/dotfiles/niri/${config.myHome.desktop.shellName}_config.kdl";
+          niriconf = "\${EDITOR:-nano} ${flakeDir}/home/dotfiles/niri/noctalia_config.kdl";
           fpi = "flatpak install flathub";
           fpu = "flatpak update";
           fps = "flatpak search";

@@ -14,7 +14,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     xdg.configFile."niri/config.kdl".text =
-      config.lib.dotfiles.fillColors cfg.stylix.enable (dotfiles + "/${config.myHome.desktop.shellName}_config.kdl")
+      config.lib.dotfiles.fillColors cfg.stylix.enable (dotfiles + "/noctalia_config.kdl")
       + ''
 
         cursor {

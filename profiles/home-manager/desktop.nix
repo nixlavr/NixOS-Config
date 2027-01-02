@@ -1,4 +1,4 @@
-# The whole user environment except the shell, Noctalia or DMS, which flake.nix picks.
+# The whole user environment.
 # mkDefault lets home/default.nix turn off any of it with "= false".
 {lib, ...}: let
   on.enable = lib.mkDefault true;
@@ -13,6 +13,7 @@ in {
       wallpaper = on;
     };
     desktop = {
+      noctalia = on;
       umbriel = on;
       niri = on;
       rofi = on;

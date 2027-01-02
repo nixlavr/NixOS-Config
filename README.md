@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | Композитор | [Umbriel](https://github.com/noctalia-dev/umbriel), запасные варианты: Niri и KDE Plasma 6 |
-| Оболочка | [Noctalia](https://github.com/noctalia-dev/noctalia) или [Dank Material Shell](https://github.com/AvengeMedia/DankMaterialShell) |
+| Оболочка | [Noctalia](https://github.com/noctalia-dev/noctalia) |
 | Экран входа | Noctalia Greeter, вход по паролю или отпечатку |
 | Тема | [Stylix](https://github.com/nix-community/stylix), палитра [Firewatch](https://tintdex.afengim.com/en/schemes/firewatch), иконки Flat Remix |
 | Терминал | kitty, zsh с oh-my-zsh, fzf и fzf-tab |
@@ -126,8 +126,7 @@ GTK и Qt раскрашиваются целиком: `myHome.theme.gtk.enable`
 | Команда | Что делает |
 |---|---|
 | `nw` | пересобирает систему для текущего хоста |
-| `hw` | применяет Home Manager с Noctalia |
-| `hw-dms` | применяет Home Manager с Dank Material Shell |
+| `hw` | применяет Home Manager |
 
 ## Клавиши в Umbriel
 

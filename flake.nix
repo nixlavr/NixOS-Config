@@ -34,14 +34,6 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dms-plugins = {
-      url = "github:AvengeMedia/dms-plugins";
-      flake = false;
-    };
     llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
@@ -54,9 +46,6 @@
       Plasma = ./hosts/plasma;
     };
 
-    homeConfigurations = {
-      lavr = mkHome {myHome.desktop.noctalia.enable = true;};
-      lavr-dms = mkHome {myHome.desktop.dms.enable = true;};
-    };
+    homeConfigurations.lavr = mkHome ./home;
   };
 }

@@ -57,7 +57,9 @@ in {
       settings =
         baseSettings
         // {
-          accessibility.font_scale = config.myHome.desktop.shellFontScale;
+          # Matches the Stylix desktop font size: Noctalia scales text from a 14 px
+          # baseline, and a point is 4/3 CSS pixels.
+          accessibility.font_scale = config.stylix.fonts.sizes.desktop * 4.0 / (3 * 14);
           plugins =
             baseSettings.plugins
             // {

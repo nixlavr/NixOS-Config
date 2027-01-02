@@ -26,8 +26,8 @@ in {
         ];
     };
 
-  # The user environment from ../home, plus the settings of this variant.
-  mkHome = settings:
+  # The user environment from a folder like ../home.
+  mkHome = folder:
     inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = import inputs.nixpkgs {
         inherit system;
@@ -41,6 +41,6 @@ in {
       modules =
         modulesIn ../modules/home-manager
         ++ modulesIn ../modules/shared
-        ++ [../theme ../home settings];
+        ++ [../theme folder];
     };
 }
