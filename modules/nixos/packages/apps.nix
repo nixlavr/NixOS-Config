@@ -43,8 +43,6 @@ in {
 
       claude-desktop
       llm-agents.rea
-
-      anydesk
     ];
   };
 }

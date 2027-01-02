@@ -1,0 +1,75 @@
+/* The @base colors are added above this by default.nix. */
+
+window, dialog, textview, textview text, treeview {
+    background-color: @base00;
+    background-image: none;
+    color: @base05;
+}
+
+/* See-through, to show what AnyDesk paints: tabs, menus and buttons. */
+box, grid, overlay, viewport, scrolledwindow, stack, notebook, widget, list, row {
+    background-color: transparent;
+    background-image: none;
+    border-color: @base02;
+    color: @base05;
+}
+decoration, window.popup, window.popup > box {
+    border-color: @base03;
+    box-shadow: none;
+}
+
+/* theme.c sets the color of labels. */
+label { background-color: transparent; }
+label link, label:link, button:link { color: @base0D; }
+
+/* The picture behind the welcome page. */
+overlay > box.horizontal { background-color: @base00; }
+
+entry {
+    background: @base01;
+    border: 1px solid @base02;
+    caret-color: @base06;
+    color: @base06;
+}
+entry:focus { border-color: @base0D; }
+#ad_flat_image_entry, #ad_flat_image_entry box, #ad_flat_image_entry widget {
+    background-color: @base01;
+}
+
+button {
+    background: @base02;
+    border: 1px solid @base02;
+    box-shadow: none;
+    color: @base05;
+    text-shadow: none;
+}
+/* Only the border is colored: the text on these has a color of its own. */
+button.green { border-color: @base0B; }
+button.red, button.lightred { border-color: @base08; }
+button.blue, button.lightblue { border-color: @base0D; }
+button label { color: inherit; }
+button:hover { background: @base03; color: @base06; }
+button:active { background: @base0D; color: @base00; }
+button:disabled { background: @base01; color: @base03; }
+
+check, radio { background: @base01; border: 1px solid @base03; color: @base00; }
+check:checked, radio:checked { background: @base0D; border-color: @base0D; }
+
+row:selected, treeview:selected, textview text selection, entry selection {
+    background-color: @base0D;
+    color: @base00;
+}
+row:selected label { color: @base00; }
+
+separator { background: @base02; }
+scrollbar, scrollbar trough { background: transparent; border: none; }
+scrollbar slider { background: @base03; }
+
+menu, popover, tooltip { background: @base01; color: @base05; }
+menuitem:hover { background: @base02; }
+
+/* The cards of the start page. */
+viewport box > widget > widget, viewport box > widget > widget box,
+viewport box > widget > widget widget {
+    background-color: @base01;
+}

@@ -23,6 +23,7 @@ in {
       defaultApps = on;
     };
     programs = {
+      anydesk = on;
       chromium = on;
       claude = on;
       desktopTools = on;
