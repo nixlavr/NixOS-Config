@@ -121,7 +121,7 @@
 in {
   options.myHome.theme.qt.enable = lib.mkEnableOption "Qt applications in Breeze with the Stylix colors";
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (cfg.enable && config.myHome.theme.stylix.enable) {
     qt = {
       enable = true;
       platformTheme.name = "qtct";

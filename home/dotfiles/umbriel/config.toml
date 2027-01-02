@@ -1,5 +1,5 @@
 # Umbriel config, ported from ../niri/{noctalia_config,blur,thunar,binds}.kdl.
-# @name@ colors come from the stylix palette in home/default.nix, which also
+# @name@ colors come from the stylix palette in modules/home-manager/theme/stylix.nix, which also
 # appends [input.cursor].
 # Check: umbriel config validate -c ~/.config/umbriel/config.toml
 

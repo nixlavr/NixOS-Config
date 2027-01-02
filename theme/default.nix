@@ -1,38 +1,36 @@
-# The Stylix theme that the system and Home Manager share.
-{pkgs}: {
-  enable = true;
-  autoEnable = false;
-  polarity = "dark";
-  base16Scheme = ./schemes/firewatch.yaml;
-  image = ../home/assets/wall.png;
-
-  cursor = {
-    package = pkgs.kdePackages.breeze;
-    name = "breeze_cursors";
-    size = 24;
+# The look of the system and of Home Manager, in one place.
+{pkgs, ...}: {
+  myTheme = {
+    scheme = "firewatch";
+    icons = "flat-remix-blue";
   };
 
-  icons = {
-    enable = true;
-    package = pkgs.flat-remix-icon-theme;
-    dark = "Flat-Remix-Blue-Dark";
-    light = "Flat-Remix-Blue-Light";
-  };
+  stylix = {
+    # "light" for a light scheme.
+    polarity = "dark";
+    image = ../home/assets/wall.png;
 
-  fonts = {
-    sansSerif = {
-      package = pkgs.ubuntu-classic;
-      name = "Ubuntu";
+    cursor = {
+      package = pkgs.kdePackages.breeze;
+      name = "breeze_cursors";
+      size = 24;
     };
-    monospace = {
-      package = pkgs.ubuntu-classic;
-      name = "Ubuntu Mono";
-    };
-    sizes = {
-      applications = 9;
-      desktop = 9;
-      popups = 9;
-      terminal = 12;
+
+    fonts = {
+      sansSerif = {
+        package = pkgs.ubuntu-classic;
+        name = "Ubuntu";
+      };
+      monospace = {
+        package = pkgs.ubuntu-classic;
+        name = "Ubuntu Mono";
+      };
+      sizes = {
+        applications = 9;
+        desktop = 9;
+        popups = 9;
+        terminal = 12;
+      };
     };
   };
 }

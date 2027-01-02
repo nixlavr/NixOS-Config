@@ -1,42 +1,24 @@
+# The switch for everything. Each application also has its own, which follows this one
+# unless it is set, for example myHome.programs.kitty.stylix.enable = false.
 {
   config,
   inputs,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.myHome.theme.stylix;
-  inherit (config.myHome) desktop;
 in {
   imports = [inputs.stylix.homeModules.default];
 
-  options.myHome.theme.stylix.enable = lib.mkEnableOption "the Stylix theme";
+  options.myHome.theme.stylix.enable = lib.mkEnableOption "the Stylix colors in all applications";
 
-  # The palette and fonts are set in any case, because other modules read them. "enable"
-  # decides whether Stylix themes the applications below.
   config = {
-    fonts.fontconfig.enable = lib.mkIf cfg.enable true;
+    # Always on, so that one application can have the colors while the rest do not. With
+    # autoEnable off, Stylix itself changes only what the modules here ask for.
+    stylix.enable = true;
 
-    stylix =
-      import ../../../theme {inherit pkgs;}
-      // {
-        inherit (cfg) enable;
-        targets = {
-          dank-material-shell.enable = desktop.dms.enable;
-          font-packages.enable = true;
-          fontconfig.enable = true;
-          fuzzel.enable = true;
-          fzf.enable = true;
-          gtk.enable = true;
-          kitty.enable = true;
-          neovim.enable = true;
-          noctalia.enable = desktop.noctalia.enable;
-          swaylock.enable = true;
-          vscode.enable = true;
-        };
-      };
-
-    # For dotfiles that name colors by role, like @focused@.
+    # For dotfiles that name colors by role, like @focused@. Without the Stylix colors,
+    # the lines that name one are left out, and the program uses its own.
     lib.dotfiles.fillColors = let
       palette = with config.lib.stylix.colors.withHashtag; {
         backdrop = base00;
@@ -49,8 +31,13 @@ in {
         warning = base0A;
       };
     in
-      file:
-        builtins.replaceStrings (map (name: "@${name}@") (builtins.attrNames palette)) (builtins.attrValues palette)
-        (builtins.readFile file);
+      useStylix: file: let
+        text = builtins.readFile file;
+        placeholders = map (name: "@${name}@") (builtins.attrNames palette);
+        isPlain = line: !lib.any (placeholder: lib.hasInfix placeholder line) placeholders;
+      in
+        if useStylix
+        then builtins.replaceStrings placeholders (builtins.attrValues palette) text
+        else lib.concatStringsSep "\n" (lib.filter isPlain (lib.splitString "\n" text));
   };
 }

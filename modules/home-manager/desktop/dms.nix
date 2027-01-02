@@ -8,9 +8,14 @@
 in {
   imports = [inputs.dms.homeModules.default];
 
-  options.myHome.desktop.dms.enable = lib.mkEnableOption "the Dank Material Shell";
+  options.myHome.desktop.dms = {
+    enable = lib.mkEnableOption "the Dank Material Shell";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.dank-material-shell.enable = cfg.stylix.enable;
+
     programs.dank-material-shell = {
       enable = true;
       systemd.enable = true;

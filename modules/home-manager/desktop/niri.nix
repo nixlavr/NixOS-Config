@@ -7,11 +7,14 @@
   inherit (config.stylix) cursor;
   dotfiles = ../../../home/dotfiles/niri;
 in {
-  options.myHome.desktop.niri.enable = lib.mkEnableOption "settings of the Niri compositor";
+  options.myHome.desktop.niri = {
+    enable = lib.mkEnableOption "settings of the Niri compositor";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
     xdg.configFile."niri/config.kdl".text =
-      config.lib.dotfiles.fillColors (dotfiles + "/${config.myHome.desktop.shellName}_config.kdl")
+      config.lib.dotfiles.fillColors cfg.stylix.enable (dotfiles + "/${config.myHome.desktop.shellName}_config.kdl")
       + ''
 
         cursor {

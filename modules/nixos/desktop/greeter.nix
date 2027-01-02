@@ -21,11 +21,12 @@
     cp ${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg "$out/noctalia.svg"
   '';
 in {
-  options.mySystem.desktop.greeter.enable = lib.mkEnableOption "the Noctalia login screen";
+  options.mySystem.desktop.greeter = {
+    enable = lib.mkEnableOption "the Noctalia login screen";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.mySystem.theme.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
-    mySystem.theme.enable = true;
-
     services.displayManager.noctalia-greeter = {
       enable = true;
       cursorTheme = {inherit (cursor) package name;};
@@ -44,37 +45,44 @@ in {
           scales = "eDP-1:1; DP-1:1";
           refresh_rate = "eDP-1:60; DP-1:120";
         };
-        appearance = {
-          # "Synced" is the scheme that uses the palette below.
-          scheme = "Synced";
-          theme_mode = polarity;
-          font_family = fonts.sansSerif.name;
-          wallpaper = {
-            path = "${wallpaper}";
-            fill_mode = "crop";
-            # 0.0 (off) to 1.0.
-            blur = 0.75;
+        appearance =
+          {
+            theme_mode = polarity;
+            font_family = fonts.sansSerif.name;
+            wallpaper = {
+              path = "${
+                if cfg.stylix.enable
+                then wallpaper
+                else image
+              }";
+              fill_mode = "crop";
+              # 0.0 (off) to 1.0.
+              blur = 0.75;
+            };
+          }
+          // lib.optionalAttrs cfg.stylix.enable {
+            # "Synced" is the scheme that uses this palette.
+            scheme = "Synced";
+            # Same roles as Stylix's own Noctalia target.
+            palette = with colors; {
+              primary = base0D;
+              on_primary = base00;
+              secondary = base0E;
+              on_secondary = base00;
+              tertiary = base0C;
+              on_tertiary = base00;
+              error = base08;
+              on_error = base00;
+              surface = base00;
+              on_surface = base05;
+              surface_variant = base01;
+              on_surface_variant = base04;
+              outline = base03;
+              shadow = base00;
+              hover = base0C;
+              on_hover = base00;
+            };
           };
-          # Same roles as Stylix's own Noctalia target.
-          palette = with colors; {
-            primary = base0D;
-            on_primary = base00;
-            secondary = base0E;
-            on_secondary = base00;
-            tertiary = base0C;
-            on_tertiary = base00;
-            error = base08;
-            on_error = base00;
-            surface = base00;
-            on_surface = base05;
-            surface_variant = base01;
-            on_surface_variant = base04;
-            outline = base03;
-            shadow = base00;
-            hover = base0C;
-            on_hover = base00;
-          };
-        };
       };
     };
 

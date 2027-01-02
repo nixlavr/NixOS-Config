@@ -3,7 +3,6 @@
   config,
   inputs,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.mySystem.theme;
@@ -12,7 +11,8 @@ in {
 
   options.mySystem.theme.enable = lib.mkEnableOption "the Stylix theme";
 
-  config = lib.mkIf cfg.enable {
-    stylix = import ../../../theme {inherit pkgs;} // {targets.font-packages.enable = true;};
+  config.stylix = {
+    inherit (cfg) enable;
+    targets.font-packages.enable = lib.mkDefault true;
   };
 }

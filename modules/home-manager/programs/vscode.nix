@@ -6,9 +6,14 @@
 }: let
   cfg = config.myHome.programs.vscode;
 in {
-  options.myHome.programs.vscode.enable = lib.mkEnableOption "VS Code";
+  options.myHome.programs.vscode = {
+    enable = lib.mkEnableOption "VS Code";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.vscode.enable = cfg.stylix.enable;
+
     programs.vscode = {
       enable = true;
       profiles.default = {

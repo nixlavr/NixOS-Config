@@ -7,9 +7,14 @@
 }: let
   cfg = config.myHome.programs.neovim;
 in {
-  options.myHome.programs.neovim.enable = lib.mkEnableOption "Neovim";
+  options.myHome.programs.neovim = {
+    enable = lib.mkEnableOption "Neovim";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.neovim.enable = cfg.stylix.enable;
+
     programs.neovim = {
       enable = true;
       defaultEditor = true;

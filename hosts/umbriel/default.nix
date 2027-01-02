@@ -9,7 +9,7 @@
       umbriel.enable = true;
       greeter.enable = true;
     };
-    boot.stylixTheme.enable = true;
+    theme.enable = true;
     keyring.enable = true;
     battery.enable = true;
     fingerprint.enable = true;

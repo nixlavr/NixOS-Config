@@ -245,9 +245,12 @@
       ${pkgs.zip}/bin/zip -q -j "$out" "$TMPDIR/theme/colors.tdesktop-theme" "$TMPDIR/theme/tiled.png"
     '';
 in {
-  options.myHome.programs.telegram.enable = lib.mkEnableOption "the Telegram theme in the Stylix colors";
+  options.myHome.programs.telegram = {
+    enable = lib.mkEnableOption "the Telegram theme in the Stylix colors";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (cfg.enable && cfg.stylix.enable) {
     xdg.dataFile."telegram-themes/stylix.tdesktop-theme".source = telegramTheme;
   };
 }

@@ -6,6 +6,8 @@ in {
   myHome = {
     theme = {
       stylix = on;
+      gtk = on;
+      fonts = on;
       qt = on;
       windowButtons = on;
       wallpaper = on;

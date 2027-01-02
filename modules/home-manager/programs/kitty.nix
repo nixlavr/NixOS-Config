@@ -6,9 +6,14 @@
 }: let
   cfg = config.myHome.programs.kitty;
 in {
-  options.myHome.programs.kitty.enable = lib.mkEnableOption "the kitty terminal";
+  options.myHome.programs.kitty = {
+    enable = lib.mkEnableOption "the kitty terminal";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.kitty.enable = cfg.stylix.enable;
+
     programs.kitty = {
       enable = true;
       font = {
@@ -26,7 +31,7 @@ in {
       };
       # Stylix uses base02 here, too dark for the zsh suggestions in some themes.
       # mkAfter puts it below the Stylix include.
-      extraConfig = lib.mkAfter "color8 ${config.lib.stylix.colors.withHashtag.base03}";
+      extraConfig = lib.mkIf cfg.stylix.enable (lib.mkAfter "color8 ${config.lib.stylix.colors.withHashtag.base03}");
     };
   };
 }

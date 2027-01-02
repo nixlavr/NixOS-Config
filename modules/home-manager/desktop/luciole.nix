@@ -36,13 +36,18 @@
     scrim = base00;
   };
 in {
-  options.myHome.desktop.luciole.enable = lib.mkEnableOption "settings of the Luciole file manager";
+  options.myHome.desktop.luciole = {
+    enable = lib.mkEnableOption "settings of the Luciole file manager";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
     xdg.configFile = {
-      "luciole/colors.toml".source = (pkgs.formats.toml {}).generate "luciole-colors.toml" {
-        inherit colors;
-        dark = colors;
+      "luciole/colors.toml" = lib.mkIf cfg.stylix.enable {
+        source = (pkgs.formats.toml {}).generate "luciole-colors.toml" {
+          inherit colors;
+          dark = colors;
+        };
       };
       # Base settings; the ones changed in Luciole itself go to settings.toml. Archives
       # open in the default application, Ark (modules/nixos/desktop/wayland.nix).

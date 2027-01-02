@@ -15,7 +15,9 @@ in {
       specialArgs = {inherit inputs;};
       modules =
         modulesIn ../modules/nixos
+        ++ modulesIn ../modules/shared
         ++ [
+          ../theme
           folder
           {
             nixpkgs.overlays = import ../overlays {inherit inputs;};
@@ -36,6 +38,9 @@ in {
         };
       };
       extraSpecialArgs = {inherit inputs;};
-      modules = modulesIn ../modules/home-manager ++ [../home settings];
+      modules =
+        modulesIn ../modules/home-manager
+        ++ modulesIn ../modules/shared
+        ++ [../theme ../home settings];
     };
 }

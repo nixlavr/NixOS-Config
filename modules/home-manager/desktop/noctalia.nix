@@ -30,9 +30,14 @@
 in {
   imports = [inputs.noctalia.homeModules.default];
 
-  options.myHome.desktop.noctalia.enable = lib.mkEnableOption "the Noctalia shell";
+  options.myHome.desktop.noctalia = {
+    enable = lib.mkEnableOption "the Noctalia shell";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.noctalia.enable = cfg.stylix.enable;
+
     programs.noctalia = {
       enable = true;
       package = pkgs.noctalia;

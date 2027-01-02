@@ -1,12 +1,12 @@
 # The GRUB theme from ../../../pkgs/grub-theme.nix with the Stylix colors and the
-# NixOS logo.
+# NixOS logo. Used when mySystem.boot.stylix.enable is on, see ./boot.nix.
 {
   pkgs,
   lib,
   config,
   ...
 }: let
-  cfg = config.mySystem.boot.stylixTheme;
+  cfg = config.mySystem.boot;
   colors = config.lib.stylix.colors.withHashtag;
 
   theme =
@@ -32,10 +32,7 @@
         --replace-fail '#CAD3F5' '${colors.base05}'
     '';
 in {
-  options.mySystem.boot.stylixTheme.enable = lib.mkEnableOption "the GRUB theme in the Stylix colors";
-
-  config = lib.mkIf cfg.enable {
-    mySystem.theme.enable = true;
+  config = lib.mkIf (cfg.enable && cfg.stylix.enable) {
     boot.loader.grub = {
       inherit theme;
       # Behind the menu editor and the GRUB console.

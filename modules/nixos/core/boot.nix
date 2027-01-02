@@ -6,7 +6,10 @@
 }: let
   cfg = config.mySystem.boot;
 in {
-  options.mySystem.boot.enable = lib.mkEnableOption "GRUB, Plymouth and the CachyOS kernel";
+  options.mySystem.boot = {
+    enable = lib.mkEnableOption "GRUB, Plymouth and the CachyOS kernel";
+    stylix.enable = lib.mkEnableOption "the Stylix colors in the GRUB menu" // {default = config.mySystem.theme.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
     boot = {

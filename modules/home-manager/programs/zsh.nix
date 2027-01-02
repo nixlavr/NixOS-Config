@@ -11,9 +11,14 @@
     lib.mapAttrsToList (name: color: "${name}:${color}") config.programs.fzf.colors
   );
 in {
-  options.myHome.programs.zsh.enable = lib.mkEnableOption "zsh with oh-my-zsh, fzf and fzf-tab";
+  options.myHome.programs.zsh = {
+    enable = lib.mkEnableOption "zsh with oh-my-zsh, fzf and fzf-tab";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
+    stylix.targets.fzf.enable = cfg.stylix.enable;
+
     programs = {
       # Ctrl+R searches the history, Ctrl+T files, Alt+C folders. Also used by fzf-tab below.
       fzf = {
@@ -32,7 +37,7 @@ in {
           zstyle ':completion:*' menu no
           zstyle ':completion:*:descriptions' format '[%d]'
           zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
-          zstyle ':fzf-tab:*' fzf-flags --color=${fzfColors}
+          ${lib.optionalString cfg.stylix.enable "zstyle ':fzf-tab:*' fzf-flags --color=${fzfColors}"}
           zstyle ':fzf-tab:*' switch-group '<' '>'
           zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
         '';

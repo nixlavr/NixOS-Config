@@ -9,9 +9,12 @@
   colors = config.lib.stylix.colors.withHashtag;
   font = config.stylix.fonts;
 in {
-  options.myHome.programs.firefox.enable = lib.mkEnableOption "the Stylix colors in Firefox";
+  options.myHome.programs.firefox = {
+    enable = lib.mkEnableOption "the Stylix colors in Firefox";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
-  config = lib.mkIf cfg.enable {
+  config = lib.mkIf (cfg.enable && cfg.stylix.enable) {
     xdg.configFile = {
       "${profile}/user.js".text = ''
         user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);

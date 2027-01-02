@@ -31,9 +31,10 @@ hosts/                  # umbriel, niri, plasma; thinkpad — общее жел�
 profiles/               # наборы модулей для системы и Home Manager
 modules/nixos/          # системные модули: core, hardware, desktop, packages, services
 modules/home-manager/   # пользовательские модули: desktop, programs, theme
+modules/shared/         # общие модули: опции темы
 overlays/               # изменения пакетов из nixpkgs
 pkgs/                   # пакеты, которых нет в nixpkgs
-theme/                  # тема Stylix, общая для системы и Home Manager
+theme/                  # выбор темы: схема, значки, курсор, шрифты
 home/                   # настройки пользователя, dotfiles и картинки
 ```
 
@@ -51,6 +52,34 @@ mySystem = {
 ```
 
 Новый файл `.nix` в `modules/` подключается сам. Его нужно добавить в git, иначе flake его не увидит.
+
+## Тема
+
+Вид системы и программ задаётся в [theme/default.nix](theme/default.nix):
+
+```nix
+myTheme = {
+  scheme = "firewatch";       # файл из theme/schemes или схема из пакета base16-schemes
+  icons = "flat-remix-blue";  # набор из theme/icons.nix
+};
+```
+
+Там же фон, курсор и шрифты. Для светлой схемы поставьте ещё `stylix.polarity = "light"`. После изменений нужны и `nw`, и `hw`.
+
+У каждой программы есть свой переключатель `stylix.enable`. По умолчанию он равен общему, поэтому можно отключить цвета одной программе или, наоборот, оставить их только ей:
+
+```nix
+# home/default.nix
+myHome.programs.kitty.stylix.enable = false;   # одна программа
+myHome.theme.stylix.enable = false;            # все сразу
+
+# hosts/<хост>/default.nix
+mySystem.boot.stylix.enable = false;              # меню GRUB
+mySystem.desktop.greeter.stylix.enable = false;   # экран входа
+mySystem.theme.enable = false;                    # и то и другое
+```
+
+GTK и Qt раскрашиваются целиком: `myHome.theme.gtk.enable` и `myHome.theme.qt.enable`.
 
 ## Установка
 

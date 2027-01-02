@@ -7,10 +7,21 @@
   ...
 }: let
   cfg = config.myHome.desktop.rofi;
-  colors = config.lib.stylix.colors.withHashtag;
+  colors =
+    if cfg.stylix.enable
+    then config.lib.stylix.colors.withHashtag
+    else {
+      base00 = "#1e1e1e";
+      base02 = "#333333";
+      base05 = "#d4d4d4";
+      base0D = "#6a9fd6";
+    };
   inherit (config.stylix) fonts icons;
 in {
-  options.myHome.desktop.rofi.enable = lib.mkEnableOption "the rofi launcher";
+  options.myHome.desktop.rofi = {
+    enable = lib.mkEnableOption "the rofi launcher";
+    stylix.enable = lib.mkEnableOption "the Stylix colors here" // {default = config.myHome.theme.stylix.enable;};
+  };
 
   config = lib.mkIf cfg.enable {
     programs.rofi = {
