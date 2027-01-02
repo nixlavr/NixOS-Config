@@ -35,7 +35,6 @@ in {
       keepassxc
       qbittorrent
 
-      chromium
       telegram-desktop
       kdePackages.okular
       kitty

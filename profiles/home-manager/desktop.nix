@@ -23,6 +23,7 @@ in {
       defaultApps = on;
     };
     programs = {
+      chromium = on;
       claude = on;
       desktopTools = on;
       fastfetch = on;
