@@ -45,61 +45,18 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
-  outputs = {
-    self,
-    onec-devkit,
-    nixpkgs,
-    umbriel,
-    home-manager,
-    ...
-  } @ inputs: let
-    system = "x86_64-linux";
-    pkgs = import nixpkgs {
-      inherit system;
-      config = {
-        allowUnfree = true;
-        # Only used to build vue-language-server, which pins this pnpm version.
-        permittedInsecurePackages = ["pnpm-11.27.0"];
-      };
-    };
-    mkHome = desktopShell:
-      home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = {inherit inputs desktopShell;};
-        modules = [./home/default.nix];
-      };
+  outputs = inputs: let
+    inherit (import ./lib {inherit inputs;}) mkHost mkHome;
   in {
-    nixpkgs.config.allowUnfree = true;
-    nixosConfigurations = {
-      Plasma = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs self system;};
-        modules = [
-          ./hosts/plasma.nix
-          ./hardware-configuration.nix
-          onec-devkit.nixosModules.default
-        ];
-      };
-      Niri = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs self system;};
-        modules = [
-          ./hosts/niri.nix
-          ./hardware-configuration.nix
-          onec-devkit.nixosModules.default
-        ];
-      };
-      umbriel = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs self system;};
-        modules = [
-          ./hosts/umbriel.nix
-          umbriel.nixosModules.default
-          ./hardware-configuration.nix
-          onec-devkit.nixosModules.default
-        ];
-      };
+    nixosConfigurations = builtins.mapAttrs mkHost {
+      umbriel = ./hosts/umbriel;
+      Niri = ./hosts/niri;
+      Plasma = ./hosts/plasma;
     };
+
     homeConfigurations = {
-      lavr = mkHome "noctalia";
-      lavr-dms = mkHome "dms";
+      lavr = mkHome {myHome.desktop.noctalia.enable = true;};
+      lavr-dms = mkHome {myHome.desktop.dms.enable = true;};
     };
   };
 }

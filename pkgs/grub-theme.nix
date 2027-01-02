@@ -1,11 +1,12 @@
 {
-  pkgs ? import <nixpkgs> { },
+  fetchFromGitHub,
+  stdenv,
 }:
-pkgs.stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "grub-theme";
   version = "0.0.1";
 
-  src = pkgs.fetchFromGitHub {
+  src = fetchFromGitHub {
     owner = "catppuccin";
     repo = "grub";
     rev = "ffcceb344e2bc86adc8e64437459c1f38adf5b63";
