@@ -20,6 +20,7 @@ in {
       defaultApps = on;
     };
     programs = {
+      claude = on;
       desktopTools = on;
       fastfetch = on;
       firefox = on;
