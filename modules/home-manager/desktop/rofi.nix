@@ -26,9 +26,9 @@ in {
   config = lib.mkIf cfg.enable {
     programs.rofi = {
       enable = true;
-      terminal = "kitty";
-      font = "${fonts.sansSerif.name} ${toString (fonts.sizes.popups + 1)}";
-      extraConfig = {
+      settings = {
+        terminal = "kitty";
+        font = "${fonts.sansSerif.name} ${toString (fonts.sizes.popups + 1)}";
         modes = "drun";
         show-icons = true;
         icon-theme = icons.dark;

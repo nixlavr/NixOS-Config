@@ -116,7 +116,9 @@ GTK и Qt раскрашиваются целиком: `myHome.theme.gtk.enable`
 5. Соберите систему, перезайдите и примените Home Manager:
 
    ```bash
-   sudo nixos-rebuild switch --accept-flake-config --flake ~/.system#umbriel
+   sudo nixos-rebuild switch --flake ~/.system#umbriel \
+     --option extra-substituters https://cache.lantian.pub/lantian \
+     --option extra-trusted-public-keys lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
    ```
 
    ```bash

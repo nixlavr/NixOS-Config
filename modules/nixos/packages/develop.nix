@@ -21,7 +21,7 @@ in {
       nodejs
       python3
       mono
-      nixfmt-rfc-style
+      nixfmt
       nixd
       docker-compose
       unrar

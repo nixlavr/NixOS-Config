@@ -16,7 +16,7 @@ in {
         wayland
         pavucontrol
         ristretto
-        xfce.mousepad
+        mousepad
         lutgen
         wl-clipboard
         swaynotificationcenter

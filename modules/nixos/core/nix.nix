@@ -13,6 +13,8 @@ in {
       package = pkgs.nix;
       settings = {
         experimental-features = ["nix-command" "flakes"];
+        # Uncommitted changes in this repository are the usual case, not worth a warning.
+        warn-dirty = false;
         substituters = lib.mkForce [
           "https://cache.lantian.pub/lantian"
           # "https://cache.nixos.kz"

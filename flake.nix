@@ -1,13 +1,6 @@
 {
   description = "Nix Lavr Config";
 
-  nixConfig = {
-    extra-substituters = ["https://cache.lantian.pub/lantian"];
-    extra-trusted-public-keys = [
-      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-    ];
-  };
-
   inputs = {
     nixpkgs.follows = "nix-cachyos-kernel/nixpkgs";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";

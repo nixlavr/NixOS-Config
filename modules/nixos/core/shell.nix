@@ -25,7 +25,7 @@ in {
         theme = "awesomepanda";
       };
       shellAliases = {
-        nw = "nh os switch --accept-flake-config -H ${cfg.flakeHost} $FLAKE";
+        nw = "nh os switch -H ${cfg.flakeHost} $FLAKE";
         hw = "nh home switch -b pre-dotfiles -c ${config.mySystem.user.name} $FLAKE";
       };
     };

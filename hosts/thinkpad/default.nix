@@ -6,4 +6,8 @@
     ../../profiles/nixos/base.nix
     ../../profiles/nixos/workstation.nix
   ];
+
+  # The NixOS release whose defaults for stored data this system uses. Not the installed
+  # version: leave it as it is when updating.
+  system.stateVersion = "27.05";
 }
