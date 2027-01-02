@@ -52,6 +52,9 @@ in {
     xdg.configFile = {
       "${profile}/user.js".text = ''
         user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+        // Ask sites for their light version (1), so that Dark Reader gives the Stylix colors
+        // to those with a dark theme of their own too.
+        user_pref("layout.css.prefers-color-scheme.content-override", 1);
       '';
 
       "${profile}/chrome/userChrome.css".text = with colors; ''
