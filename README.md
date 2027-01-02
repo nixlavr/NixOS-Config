@@ -79,6 +79,8 @@ mySystem.desktop.greeter.stylix.enable = false;   # экран входа
 mySystem.theme.enable = false;                    # и то и другое
 ```
 
+Firefox получает вместе с системой расширение Dark Reader, а его цвета обновляет Home Manager. Они видны после перезапуска Firefox.
+
 GTK и Qt раскрашиваются целиком: `myHome.theme.gtk.enable` и `myHome.theme.qt.enable`.
 
 ## Установка

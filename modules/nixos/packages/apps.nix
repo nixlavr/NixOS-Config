@@ -42,7 +42,6 @@ in {
 
       mpv
 
-      firefox-bin
       claude-desktop
       llm-agents.rea
 

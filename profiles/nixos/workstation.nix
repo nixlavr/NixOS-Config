@@ -5,6 +5,7 @@ in {
   mySystem = {
     packages = {
       apps = on;
+      firefox = on;
       develop = on;
       office = on;
       games = on;

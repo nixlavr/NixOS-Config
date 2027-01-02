@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.myHome.programs.firefox;
@@ -8,6 +9,31 @@
   profile = "mozilla/firefox/rq3b2xbi.default-1";
   colors = config.lib.stylix.colors.withHashtag;
   font = config.stylix.fonts;
+
+  darkReaderSettings =
+    if config.stylix.polarity == "light"
+    then {
+      mode = 0;
+      lightSchemeBackgroundColor = colors.base00;
+      lightSchemeTextColor = colors.base05;
+    }
+    else {
+      mode = 1;
+      darkSchemeBackgroundColor = colors.base00;
+      darkSchemeTextColor = colors.base05;
+    };
+  # Dark Reader has no settings file: it keeps them as JSON in the extension storage of
+  # the profile. Only the colors are changed there, the rest stays as set in Firefox.
+  darkReaderColors = pkgs.writeText "dark-reader-colors.sql" ''
+    INSERT INTO storage_sync_data (ext_id, data)
+    VALUES ('addon@darkreader.org', '${builtins.toJSON {
+      schemeVersion = 2;
+      theme = darkReaderSettings;
+    }}')
+    ON CONFLICT (ext_id) DO UPDATE SET
+      data = json_patch(coalesce(data, '{}'), '${builtins.toJSON {theme = darkReaderSettings;}}'),
+      sync_change_counter = sync_change_counter + 1;
+  '';
 in {
   options.myHome.programs.firefox = {
     enable = lib.mkEnableOption "the Stylix colors in Firefox";
@@ -15,6 +41,14 @@ in {
   };
 
   config = lib.mkIf (cfg.enable && cfg.stylix.enable) {
+    home.activation.colorDarkReader = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      storage=${lib.escapeShellArg "${config.xdg.configHome}/${profile}/storage-sync-v2.sqlite"}
+      if [ -f "$storage" ]; then
+        run ${lib.getExe pkgs.sqlite} -bail -cmd ".timeout 5000" "$storage" ".read ${darkReaderColors}" \
+          || warnEcho "The Dark Reader colors were not updated."
+      fi
+    '';
+
     xdg.configFile = {
       "${profile}/user.js".text = ''
         user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
