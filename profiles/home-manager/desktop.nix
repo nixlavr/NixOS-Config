@@ -31,6 +31,7 @@ in {
       kitty = on;
       neovim = on;
       telegram = on;
+      vesktop = on;
       vscode = on;
       zsh = on;
     };

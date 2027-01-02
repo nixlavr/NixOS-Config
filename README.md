@@ -81,6 +81,8 @@ mySystem.theme.enable = false;                    # и то и другое
 
 Firefox получает вместе с системой расширение Dark Reader, а его цвета обновляет Home Manager. Они видны после перезапуска Firefox.
 
+Перед `hw` закройте Vesktop: Home Manager включает тему в его файле настроек. Плагины и остальное там не меняются.
+
 GTK и Qt раскрашиваются целиком: `myHome.theme.gtk.enable` и `myHome.theme.qt.enable`.
 
 ## Установка

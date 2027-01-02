@@ -1,0 +1,213 @@
+/* Goes after the theme that Stylix has for Discord, which does not know the names Discord
+ * uses now. The --base colors come from that theme. */
+
+.theme-light,
+.theme-dark,
+.theme-darker,
+.theme-midnight {
+    /* Text */
+    --text-default: var(--base05) !important;
+    --text-strong: var(--base06) !important;
+    --text-subtle: var(--base05) !important;
+    --text-muted: var(--base04) !important;
+    --text-link: var(--base0D) !important;
+    --text-brand: var(--base0D) !important;
+    --chat-text-muted: var(--base04) !important;
+    --text-feedback-critical: var(--base08) !important;
+    --text-feedback-info: var(--base0D) !important;
+    --white: var(--base07) !important;
+
+    /* Icons */
+    --icon-default: var(--base05) !important;
+    --icon-strong: var(--base06) !important;
+    --icon-subtle: var(--base04) !important;
+    --icon-muted: var(--base04) !important;
+    --icon-feedback-critical: var(--base08) !important;
+    --icon-feedback-info: var(--base0D) !important;
+    --icon-feedback-notification: var(--base08) !important;
+    --icon-feedback-positive: var(--base0B) !important;
+    --icon-feedback-warning: var(--base0A) !important;
+    --icon-voice-connected: var(--base0B) !important;
+
+    /* Channels, members and other rows */
+    --interactive-text-default: var(--base04) !important;
+    --interactive-text-hover: var(--base05) !important;
+    --interactive-text-active: var(--base06) !important;
+    --interactive-icon-default: var(--base04) !important;
+    --interactive-icon-hover: var(--base05) !important;
+    --interactive-icon-active: var(--base06) !important;
+    --interactive-background-hover: color-mix(in srgb, var(--base05) 8%, transparent) !important;
+    --interactive-background-active: color-mix(in srgb, var(--base05) 12%, transparent) !important;
+    --interactive-background-selected: color-mix(in srgb, var(--base05) 14%, transparent) !important;
+    --message-background-hover: color-mix(in srgb, var(--base05) 4%, transparent) !important;
+
+    /* Surfaces */
+    --app-frame-background: var(--base00) !important;
+    --card-background-default: var(--base01) !important;
+    --chat-background-default: var(--base01) !important;
+    --background-brand: var(--base0D) !important;
+    --background-mod-muted: color-mix(in srgb, var(--base05) 5%, transparent) !important;
+    --background-mod-subtle: color-mix(in srgb, var(--base05) 8%, transparent) !important;
+    --background-mod-normal: color-mix(in srgb, var(--base05) 12%, transparent) !important;
+    --background-mod-strong: color-mix(in srgb, var(--base05) 16%, transparent) !important;
+    --background-code: var(--base01) !important;
+    --background-code-addition: color-mix(in srgb, var(--base0B) 15%, transparent) !important;
+    --background-code-deletion: color-mix(in srgb, var(--base08) 15%, transparent) !important;
+    --spoiler-hidden-background: var(--base03) !important;
+    --spoiler-hidden-background-hover: var(--base04) !important;
+
+    /* Borders */
+    --app-frame-border: var(--base02) !important;
+    --border-muted: var(--base01) !important;
+    --border-subtle: var(--base02) !important;
+    --border-normal: var(--base03) !important;
+    --border-strong: var(--base04) !important;
+    --border-focus: var(--base0D) !important;
+    --border-feedback-critical: var(--base08) !important;
+    --spine-default: var(--base03) !important;
+
+    /* Buttons */
+    --control-primary-background-default: var(--base0D) !important;
+    --control-primary-text-default: var(--base00) !important;
+    --control-primary-border-default: transparent !important;
+    --control-primary-background-hover: color-mix(in srgb, var(--base0D) 85%, var(--base00)) !important;
+    --control-primary-text-hover: var(--base00) !important;
+    --control-primary-border-hover: transparent !important;
+    --control-primary-background-active: color-mix(in srgb, var(--base0D) 75%, var(--base00)) !important;
+    --control-primary-text-active: var(--base00) !important;
+    --control-primary-border-active: transparent !important;
+    --control-critical-primary-background-default: var(--base08) !important;
+    --control-critical-primary-text-default: var(--base00) !important;
+    --control-critical-primary-border-default: transparent !important;
+    --control-critical-primary-background-hover: color-mix(in srgb, var(--base08) 85%, var(--base00)) !important;
+    --control-critical-primary-text-hover: var(--base00) !important;
+    --control-critical-primary-border-hover: transparent !important;
+    --control-critical-primary-background-active: color-mix(in srgb, var(--base08) 75%, var(--base00)) !important;
+    --control-critical-primary-text-active: var(--base00) !important;
+    --control-critical-primary-border-active: transparent !important;
+    --control-connected-background-default: var(--base0B) !important;
+    --control-connected-text-default: var(--base00) !important;
+    --control-connected-border-default: transparent !important;
+    --control-connected-background-hover: color-mix(in srgb, var(--base0B) 85%, var(--base00)) !important;
+    --control-connected-text-hover: var(--base00) !important;
+    --control-connected-border-hover: transparent !important;
+    --control-connected-background-active: color-mix(in srgb, var(--base0B) 75%, var(--base00)) !important;
+    --control-connected-text-active: var(--base00) !important;
+    --control-connected-border-active: transparent !important;
+    --control-critical-primary-icon-default: var(--base00) !important;
+    --control-secondary-background-default: color-mix(in srgb, var(--base05) 10%, transparent) !important;
+    --control-secondary-text-default: var(--base05) !important;
+    --control-secondary-border-default: transparent !important;
+    --control-secondary-background-hover: color-mix(in srgb, var(--base05) 14%, transparent) !important;
+    --control-secondary-text-hover: var(--base05) !important;
+    --control-secondary-border-hover: transparent !important;
+    --control-secondary-background-active: color-mix(in srgb, var(--base05) 18%, transparent) !important;
+    --control-secondary-text-active: var(--base05) !important;
+    --control-secondary-border-active: transparent !important;
+    --control-critical-secondary-background-default: color-mix(in srgb, var(--base05) 10%, transparent) !important;
+    --control-critical-secondary-text-default: var(--base08) !important;
+    --control-critical-secondary-border-default: transparent !important;
+    --control-critical-secondary-background-hover: color-mix(in srgb, var(--base05) 14%, transparent) !important;
+    --control-critical-secondary-text-hover: var(--base08) !important;
+    --control-critical-secondary-border-hover: transparent !important;
+    --control-critical-secondary-background-active: color-mix(in srgb, var(--base05) 18%, transparent) !important;
+    --control-critical-secondary-text-active: var(--base08) !important;
+    --control-critical-secondary-border-active: transparent !important;
+    --control-icon-only-icon-default: var(--base04) !important;
+    --control-icon-only-icon-hover: var(--base05) !important;
+    --control-icon-only-icon-active: var(--base06) !important;
+    --control-icon-only-background-hover: color-mix(in srgb, var(--base05) 12%, transparent) !important;
+    --control-icon-only-background-active: color-mix(in srgb, var(--base05) 16%, transparent) !important;
+
+    /* Fields, switches and sliders */
+    --input-background-default: var(--base01) !important;
+    --input-border-default: var(--base02) !important;
+    --input-border-hover: var(--base03) !important;
+    --input-border-active: var(--base0D) !important;
+    --input-border-error-default: var(--base08) !important;
+    --input-text-default: var(--base05) !important;
+    --input-placeholder-text-default: var(--base04) !important;
+    --checkbox-background-selected-default: var(--base0D) !important;
+    --checkbox-background-selected-hover: var(--base0D) !important;
+    --checkbox-icon-active: var(--base00) !important;
+    --radio-background-selected-default: var(--base0D) !important;
+    --radio-background-selected-hover: var(--base0D) !important;
+    --radio-thumb-background-active: var(--base00) !important;
+    --slider-indicator-background: var(--base0D) !important;
+    --slider-track-background: var(--base03) !important;
+    --progressbar-indicator-background: var(--base0D) !important;
+    --progressbar-track-background: var(--base02) !important;
+    --scrollbar-auto-thumb: var(--base03) !important;
+    --scrollbar-thin-thumb: var(--base03) !important;
+    --scrollbar-auto-scrollbar-color-thumb: var(--base03) !important;
+    --scrollbar-auto-scrollbar-color-track: transparent !important;
+
+    /* Mentions, badges and notices */
+    --mention-background: color-mix(in srgb, var(--base0D) 20%, transparent) !important;
+    --mention-foreground: var(--base06) !important;
+    --background-feedback-notification: var(--base08) !important;
+    --badge-notification-background: var(--base08) !important;
+    --badge-notification-text: var(--base00) !important;
+    --badge-critical-background: var(--base08) !important;
+    --badge-critical-text: var(--base00) !important;
+    --badge-primary-background: var(--base0D) !important;
+    --badge-primary-border: var(--base0D) !important;
+    --badge-primary-text: var(--base00) !important;
+    --badge-success-background: var(--base0B) !important;
+    --badge-success-text: var(--base00) !important;
+    --badge-warning-background: var(--base0A) !important;
+    --badge-warning-text: var(--base00) !important;
+    --background-feedback-mod-critical: color-mix(in srgb, var(--base08) 12%, transparent) !important;
+    --background-feedback-mod-info: color-mix(in srgb, var(--base0D) 12%, transparent) !important;
+    --background-feedback-mod-positive: color-mix(in srgb, var(--base0B) 12%, transparent) !important;
+    --background-feedback-mod-warning: color-mix(in srgb, var(--base0A) 12%, transparent) !important;
+    --notice-background-critical: var(--base08) !important;
+    --notice-text-critical: var(--base00) !important;
+    --notice-background-info: var(--base0D) !important;
+    --notice-text-info: var(--base00) !important;
+    --notice-background-positive: var(--base0B) !important;
+    --notice-text-positive: var(--base00) !important;
+    --notice-background-warning: var(--base0A) !important;
+    --notice-text-warning: var(--base00) !important;
+
+    /* Code */
+    --text-code: var(--base05) !important;
+    --text-code-variable: var(--base05) !important;
+    --text-code-comment: var(--base04) !important;
+    --text-code-keyword: var(--base0E) !important;
+    --text-code-string: var(--base0B) !important;
+    --text-code-regexp: var(--base0C) !important;
+    --text-code-escape: var(--base0C) !important;
+    --text-code-number: var(--base09) !important;
+    --text-code-builtin: var(--base0A) !important;
+    --text-code-type: var(--base0A) !important;
+    --text-code-title: var(--base0D) !important;
+    --text-code-section: var(--base0D) !important;
+    --text-code-namespace: var(--base0D) !important;
+    --text-code-link: var(--base0D) !important;
+    --text-code-attribute: var(--base09) !important;
+    --text-code-property: var(--base0C) !important;
+    --text-code-tag: var(--base08) !important;
+    --text-code-operator: var(--base05) !important;
+    --text-code-decorator: var(--base0A) !important;
+    --text-code-bullet: var(--base0D) !important;
+    --text-code-addition: var(--base0B) !important;
+    --text-code-deletion: var(--base08) !important;
+    --text-code-error: var(--base08) !important;
+    --ansi-black: var(--base03) !important;
+    --ansi-red: var(--base08) !important;
+    --ansi-green: var(--base0B) !important;
+    --ansi-yellow: var(--base0A) !important;
+    --ansi-blue: var(--base0D) !important;
+    --ansi-magenta: var(--base0E) !important;
+    --ansi-cyan: var(--base0C) !important;
+    --ansi-white: var(--base05) !important;
+    --ansi-bright-black: var(--base04) !important;
+    --ansi-bright-red: var(--base08) !important;
+    --ansi-bright-green: var(--base0B) !important;
+    --ansi-bright-yellow: var(--base0A) !important;
+    --ansi-bright-blue: var(--base0D) !important;
+    --ansi-bright-magenta: var(--base0E) !important;
+    --ansi-bright-cyan: var(--base0C) !important;
+    --ansi-bright-white: var(--base07) !important;
+}
